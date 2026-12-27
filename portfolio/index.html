@@ -638,11 +638,6 @@ const PROJECTS = [
   }
 ];
 
-const LEARNING = [
-  "Java (relearning exercises)", "React JS (Udemy)", "Web development",
-  "Python (Skillshare)", "Cybersecurity (TryHackMe)", "Ethical hacking",
-  "Backend servers (Smart Brain project)"
-];
 // ----------------------------------------------------------------------------
 
 const ICONS = {
@@ -734,19 +729,6 @@ GROUPS.forEach(g => {
   items.forEach(p => grid.appendChild(tile(p)));
   groups.appendChild(grid);
 });
-const grid = el("div", "bento");
-
-const learn = el("article", "tile lg learn");
-const lt = el("div", "top");
-lt.appendChild(el("h3", "", "What I'm learning"));
-lt.appendChild(icon("book"));
-learn.appendChild(lt);
-const lu = el("ul");
-LEARNING.forEach(x => lu.appendChild(el("li", "", x)));
-learn.appendChild(lu);
-grid.appendChild(learn);
-groups.appendChild(el("h3", "group-title", "Learning"));
-groups.appendChild(grid);
 
 // reveal on scroll
 const revealEls = document.querySelectorAll(".rule, .sub, .group-title, .about > *, .strengths > div, .tile, .contact, .t-item, .skill-group");
