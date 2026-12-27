@@ -554,6 +554,16 @@ const PROJECTS = [
     tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"]
   },
   {
+    name: "Topaz CrowdAlert: crowd-safety reporting app", icon: "crowd", size: "half", cats: "apps", status: "done",
+    summary: "A university project (SUTD 10.025 ITP, 1D Project 2026) built with a team of three. Staff of a fictional adventure park report crowd conditions, and the app ranks which zone needs attention first.",
+    points: [
+      "A Python app built with Streamlit: staff submit a report for each of the park's five zones",
+      "Fixed risk rules score crowd density, weather, exit condition, and event and staff numbers, then give each report a level of Monitor, High or Critical",
+      "Reports are sorted so the duty supervisor sees the most urgent first, with a live park map coloured by risk level"
+    ],
+    tags: ["Python", "Streamlit", "Teamwork", "University project"]
+  },
+  {
     name: "Smart eyewear for the elderly", icon: "eye", size: "half", cats: "hardware", status: "done",
     summary: "A school project (February to November 2022). My team designed smart eyewear for people with presbyopia that projects newspapers and media from a phone onto the lenses.",
     points: [
@@ -623,6 +633,7 @@ const LEARNING = [
 // ----------------------------------------------------------------------------
 
 const ICONS = {
+  crowd: '<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 14.2c.7-.3 1.5-.5 2.5-.5 2.6 0 4.5 1.9 4.5 4.8"/></svg>',
   eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>',
   chip: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg>',
