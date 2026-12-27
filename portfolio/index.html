@@ -235,6 +235,10 @@
   .shots img { height: 250px; width: auto; display: block; }
   .shots.slides img { height: 140px; }
   .tile p.shots-label { font: 600 13px/1 var(--body); color: var(--dim); margin: 14px 0 0; }
+  .problem { display: grid; gap: 4px; margin: 14px 0 6px; padding: 12px 16px; border-left: 3px solid var(--sun); border-radius: 4px 10px 10px 4px;
+    background: color-mix(in srgb, var(--sun) 9%, transparent); font-size: 16px; line-height: 1.5; }
+  .problem strong { font: 600 13px/1 var(--body); color: var(--ink); }
+  .problem span { color: var(--ink); }
   .group-title { font: 600 15px/1 var(--body); letter-spacing: .02em; color: var(--dim); margin: 44px 0 14px; }
   .group-title:first-child { margin-top: 28px; }
 
@@ -519,6 +523,7 @@ SKILLS.forEach(g => {
 
 // ---- Edit your projects here ----------------------------------------------
 // size: "xl" | "md" | "sm"     tone: "cobalt" | "ink" | "sun" | "" (outlined)
+// problem: "one or two sentences on the problem the project solves" shows as a highlighted block
 // slides: same format as shots, for a second row (pitch deck pages)
 // shots: [{ src: "img/file.jpg", alt: "what the screenshot shows" }] adds screenshots to a card
 // status: "building" | "planned" | "early" | "done"
@@ -558,9 +563,10 @@ const PROJECTS = [
   },
   {
     name: "Topaz CrowdAlert: crowd-safety reporting app", icon: "crowd", size: "half", cats: "apps", status: "done",
-    summary: "A university project (SUTD 10.025 ITP, 1D Project 2026) built with a team of three. Staff of a fictional adventure park report crowd conditions, and the app ranks which zone needs attention first.",
+    summary: "A university project (SUTD 10.025 ITP, 1D Project 2026) built with a team of three, for a fictional adventure park with five zones.",
+    problem: "At peak times, reports of crowds, blocked exits, rain and show releases arrive together, and the duty supervisor cannot easily tell which zone is most urgent.",
     points: [
-      "A Python app built with Streamlit: staff submit a report for each of the park's five zones",
+      "The solution: a Python app built with Streamlit, where staff submit a report for each zone and the app ranks them by urgency",
       "Fixed risk rules score crowd density, weather, exit condition, and event and staff numbers, then give each report a level of Monitor, High or Critical",
       "Reports are sorted so the duty supervisor sees the most urgent first, with a live park map coloured by risk level",
       "My contribution: I helped build the risk rules that score each report"
@@ -676,6 +682,12 @@ function tile(p) {
   t.appendChild(top);
   t.appendChild(el("h3", "", p.name));
   t.appendChild(el("p", "", p.summary));
+  if (p.problem) {
+    const pb = el("div", "problem");
+    pb.appendChild(el("strong", "", "The problem"));
+    pb.appendChild(el("span", "", p.problem));
+    t.appendChild(pb);
+  }
   if (p.points && p.points.length) {
     const ul = el("ul");
     p.points.forEach(x => ul.appendChild(el("li", "", x)));
