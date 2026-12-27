@@ -3,96 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akash Subramanian — Projects</title>
-<meta name="description" content="Projects by Akash Subramanian, a student at SUTD interested in web development, problem-solving and technology.">
+<title>Akash Subramanian — Aspiring Software Developer</title>
+<meta name="description" content="Akash Subramanian is a student at SUTD with a foundation in Java, JavaScript, HTML and CSS. Open to work in Singapore. See projects including a personal AI assistant, a shop website and a notes site.">
+<meta property="og:title" content="Akash Subramanian — Aspiring Software Developer">
+<meta property="og:description" content="SUTD student building web apps and AI tools. Open to work in Singapore.">
+<meta property="og:type" content="website">
 <style>
   :root {
-    --bg: #f6f7f9; --panel: #ffffff; --ink: #0f1b2d; --dim: #5b6779; --line: #e2e6ec;
-    --accent: #0a7f9e; --accent-ink: #ffffff; --chip: #eef2f6;
-    --s-build: #0a7f9e; --s-plan: #8a6d12; --s-early: #6b7280;
+    --bg: #f5f7fa; --panel: #ffffff; --ink: #0d1a2b; --dim: #55627a; --line: #e1e6ee;
+    --accent: #0a7f9e; --accent-ink: #ffffff; --accent-soft: #e3f4f8; --chip: #edf1f6;
+    --s-build: #0a7f9e; --s-plan: #8a6d12; --s-early: #6b7280; --ok: #1a7f4b; --ok-soft: #e3f5ea;
+    --shadow: 0 1px 2px rgba(13,26,43,.05), 0 8px 24px rgba(13,26,43,.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1220; --panel: #111b2e; --ink: #e8eef7; --dim: #93a1b5; --line: #1f2c44;
-      --accent: #3ec9e6; --accent-ink: #06202a; --chip: #172338;
-      --s-build: #3ec9e6; --s-plan: #e0b84a; --s-early: #93a1b5;
+      --bg: #0a111e; --panel: #111b2e; --ink: #e8eef7; --dim: #98a6bb; --line: #1d2a43;
+      --accent: #3ec9e6; --accent-ink: #06202a; --accent-soft: #10303c; --chip: #172338;
+      --s-build: #3ec9e6; --s-plan: #e0b84a; --s-early: #98a6bb; --ok: #4fd18b; --ok-soft: #123324;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  code { font: 13px ui-monospace, Menlo, monospace; background: var(--chip); padding: 1px 6px; border-radius: 4px; }
 
-  header.hero { padding: 64px 0 36px; border-bottom: 1px solid var(--line); }
-  .eyebrow { color: var(--accent); font: 600 13px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
-  h1 { margin: 12px 0 10px; font-size: clamp(30px, 6vw, 48px); line-height: 1.1; letter-spacing: -.02em; }
-  .lede { max-width: 640px; color: var(--dim); font-size: 18px; margin: 0 0 22px; }
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .brand { font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  nav .menu { display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
+  nav .menu a { color: var(--dim); } nav .menu a:hover { color: var(--accent); text-decoration: none; }
+  @media (max-width: 560px) { nav .menu a:nth-child(n+3) { display: none; } }
+
+  header.hero { padding: 72px 0 52px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: var(--ok-soft); color: var(--ok); font-size: 13px; font-weight: 700; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  h1 { margin: 18px 0 8px; font-size: clamp(36px, 7vw, 60px); line-height: 1.05; letter-spacing: -.03em; }
+  .role { font-size: clamp(18px, 3vw, 24px); font-weight: 600; color: var(--accent); margin: 0 0 16px; }
+  .lede { max-width: 660px; color: var(--dim); font-size: 18px; margin: 0 0 26px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
-    background: var(--panel); color: var(--ink); font-weight: 600; font-size: 14px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font-weight: 600; font-size: 15px; }
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--dim); font-size: 14px; }
 
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  .tag { padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--dim);
+  section { padding: 44px 0 6px; scroll-margin-top: 56px; }
+  h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; }
+  .sub { color: var(--dim); margin: 0 0 22px; }
+
+  .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--chip); color: var(--dim);
     font: 500 12.5px/1.6 ui-monospace, Menlo, monospace; }
 
-  section { padding: 40px 0 8px; }
-  h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.01em; }
-  .sub { color: var(--dim); margin: 0 0 20px; }
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+  .about p { margin: 0 0 14px; color: var(--dim); font-size: 17px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .box h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .edu { margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .edu li + li { margin-top: 8px; } .edu small { color: var(--dim); display: block; }
 
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; align-items: center; }
-  .controls input { flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line);
+  .offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .offer .box h3 { text-transform: none; letter-spacing: 0; font-size: 17px; color: var(--ink); }
+  .offer .box p { margin: 0; color: var(--dim); font-size: 15px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 22px; align-items: center; }
+  .controls input { flex: 1 1 220px; min-width: 0; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
     background: var(--panel); color: var(--ink); font: inherit; }
-  .controls input:focus, .chip:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
+  input:focus, .chip:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
     color: var(--dim); font: 600 13px/1 inherit; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
-    display: flex; flex-direction: column; gap: 10px; transition: border-color .15s, transform .15s; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+    display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+  .card.featured { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
+  .card.featured h3 { font-size: 22px; }
+  .card.featured .body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 28px; }
+  @media (max-width: 760px) { .card.featured .body { grid-template-columns: 1fr; } }
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
   .status { font: 700 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }
   .status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: currentColor; }
   .s-building { color: var(--s-build); } .s-planned { color: var(--s-plan); } .s-early { color: var(--s-early); }
-  .card p { margin: 0; color: var(--dim); font-size: 15px; }
+  .card p { margin: 0; color: var(--dim); font-size: 15.5px; }
   .card ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 14.5px; }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .card li + li { margin-top: 3px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
   .card .cardlinks { display: flex; gap: 14px; font-size: 14px; font-weight: 600; }
-  .empty { padding: 28px; text-align: center; color: var(--dim); border: 1px dashed var(--line); border-radius: 12px; }
+  .empty { padding: 28px; text-align: center; color: var(--dim); border: 1px dashed var(--line); border-radius: 12px; grid-column: 1 / -1; }
 
-  .learn { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; padding: 0; list-style: none; margin: 0; }
-  .learn li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; }
+  .learn { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; margin: 0; }
+  .learn li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-size: 14.5px; }
 
-  footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+  .contact { text-align: center; padding: 36px 20px; border-radius: 18px; background: var(--accent-soft); border: 1px solid var(--line); }
+  .contact h2 { margin-bottom: 8px; }
+  .contact p { margin: 0 auto 20px; max-width: 520px; color: var(--dim); }
+  .contact .links { justify-content: center; }
+
+  footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; text-align: center; }
+
+  @media print { nav, .controls, .contact .links, footer { display: none; } body { background: #fff; } .card, .box { box-shadow: none; } }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav>
   <div class="wrap">
-    <div class="eyebrow">Student · Singapore University of Technology and Design</div>
+    <a class="brand" href="#top">Akash Subramanian</a>
+    <div class="menu"><a href="#about">About</a><a href="#projects">Projects</a><a href="#learning">Learning</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill">Open to work · Singapore · on-site, hybrid or remote</span>
     <h1>Akash Subramanian</h1>
-    <p class="lede">I started by building a website for my family's shop and kept going. I enjoy web development, problem-solving and designing software that is simple to use. This page collects what I have built and what each project is about.</p>
+    <p class="role">Aspiring software developer</p>
+    <p class="lede">Student at the Singapore University of Technology and Design. I build web apps and AI tools, from a shop website for my family's business to a personal AI assistant, and I care about making software that is simple to use.</p>
     <div class="links">
-      <a class="btn primary" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="#projects">View projects</a>
       <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="skills" aria-label="Skills">
-      <span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span><span class="tag">UX-minded design</span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="about">
+    <h2>About me</h2>
+    <p class="sub">A quick overview of who I am and how I work.</p>
+    <div class="about">
+      <div>
+        <p>My journey into technology began when I built a website for my family business. That first project showed me how much a well-made digital tool can help real people, and I have wanted to build intuitive, useful software ever since.</p>
+        <p>I enjoy web development, problem-solving and learning new frameworks by building things. I have a solid foundation in Java, JavaScript, HTML and CSS, and my design background helps me think about usability as well as function.</p>
+      </div>
+      <div class="box">
+        <h3>Skills</h3>
+        <div class="skills">
+          <span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span>
+          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Git &amp; GitHub</span>
+        </div>
+        <h3 style="margin-top:18px">Education</h3>
+        <ul class="edu">
+          <li>Singapore University of Technology and Design (SUTD)<small>Current student</small></li>
+          <li>Tampines Meridian Junior College</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="offer">
+    <h2>What I bring</h2>
+    <p class="sub">Strengths shown by the projects below.</p>
+    <div class="offer">
+      <div class="box"><h3>Builds things end to end</h3><p>I take an idea from planning to a working product, such as the shop site, the notes site and my AI assistant.</p></div>
+      <div class="box"><h3>Design-minded</h3><p>I think about the person using the screen, so what I build is clear and easy to use.</p></div>
+      <div class="box"><h3>Fast, self-directed learner</h3><p>I keep learning through courses and practice in React, Python, Java and cybersecurity, and apply it straight away.</p></div>
+    </div>
+  </section>
+
   <section id="projects">
     <h2>Projects</h2>
-    <p class="sub">Click a filter or search to narrow the list.</p>
+    <p class="sub">What each project is about. Filter by status or search by keyword.</p>
     <div class="controls">
       <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects">
       <div id="chips" role="group" aria-label="Filter by status"></div>
@@ -102,25 +184,36 @@
 
   <section id="learning">
     <h2>What I'm learning</h2>
-    <p class="sub">Courses and practice that feed into the projects above.</p>
+    <p class="sub">Courses and practice that feed into my projects.</p>
     <ul class="learn" id="learn"></ul>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Let's talk</h2>
+      <p>I'm looking for opportunities to build real software and learn from a team. The best way to reach me is on LinkedIn.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">See my code on GitHub</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Built by Akash Subramanian. To add or edit a project, change the <code>PROJECTS</code> list at the top of the script in <code>portfolio/index.html</code>.</div>
+  <div class="wrap">© <span id="yr"></span> Akash Subramanian · Singapore</div>
 </footer>
 
 <script>
 // ---- Edit your projects here ----------------------------------------------
-// status: "building" | "planned" | "early"
+// status: "building" | "planned" | "early"      featured: true shows a wide card
 const PROJECTS = [
   {
     name: "ATLAS (Ultron AI)",
-    status: "building",
-    summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers things from my Obsidian notes and helps me plan and review each day.",
+    status: "building", featured: true,
+    summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers things from my notes and helps me plan and review each day.",
     points: [
-      "Memory built from my Obsidian vault, shown as a live graph",
+      "Memory built from my Obsidian notes, shown as a live graph",
       "Morning brief, day planning and end-of-day review, plus quick note capture and recall",
       "Spoken replies and push-to-talk voice input",
       "Learns from my thumbs-up and corrections with a nightly self-training run",
@@ -130,26 +223,26 @@ const PROJECTS = [
   },
   {
     name: "Nandha Mart website",
-    status: "building",
+    status: "building", featured: true,
     summary: "An online shop for my family's business, and the project that got me into web development.",
     points: [
-      "Plan: login and sign-out, a growing product catalogue",
-      "Plan: checkout and payment, with delivery option and timing",
-      "Plan: put the site online and test delivery"
+      "Login and sign-out, and a growing product catalogue",
+      "Checkout and payment, with delivery option and timing",
+      "Putting the site online and testing delivery"
     ],
     tags: ["Web", "E-commerce", "JavaScript"]
   },
   {
     name: "Notes site",
-    status: "building",
+    status: "building", featured: true,
     summary: "A website to read my study notes from any device. It pulls notes from my Obsidian vault and Notion, and is hosted through GitHub.",
     points: [
       "React front end with an Express back end",
       "Notion for course and topic tracking, GitHub for the note files",
-      "Tracks mastery per topic and adds post-mortem entries"
+      "Tracks mastery per topic and lets me add post-mortem entries"
     ],
     tags: ["React", "Node.js", "Notion API", "GitHub"],
-    links: [{ label: "Code", href: "https://github.com/akashsubbu/notes-site" }]
+    links: [{ label: "View code", href: "https://github.com/akashsubbu/notes-site" }]
   },
   {
     name: "SHOP agent AI",
@@ -162,7 +255,7 @@ const PROJECTS = [
     status: "early",
     summary: "An app for keeping track of my money. The code is on GitHub.",
     tags: ["App"],
-    links: [{ label: "Code", href: "https://github.com/akashsubbu/my-money" }]
+    links: [{ label: "View code", href: "https://github.com/akashsubbu/my-money" }]
   },
   {
     name: "Study tracking app",
@@ -205,15 +298,17 @@ function el(tag, cls, text) {
 }
 
 function card(p) {
-  const c = el("article", "card");
+  const c = el("article", "card" + (p.featured ? " featured" : ""));
   c.appendChild(el("span", "status s-" + p.status, STATUS[p.status]));
   c.appendChild(el("h3", "", p.name));
-  c.appendChild(el("p", "", p.summary));
+  const body = el("div", "body");
+  body.appendChild(el("p", "", p.summary));
   if (p.points && p.points.length) {
     const ul = el("ul");
     p.points.forEach(t => ul.appendChild(el("li", "", t)));
-    c.appendChild(ul);
+    body.appendChild(ul);
   }
+  c.appendChild(body);
   if (p.links && p.links.length) {
     const l = el("div", "cardlinks");
     p.links.forEach(x => {
@@ -251,10 +346,10 @@ function render() {
   });
   chips.appendChild(b);
 });
-chips.style.display = "flex"; chips.style.flexWrap = "wrap"; chips.style.gap = "8px";
 q.addEventListener("input", render);
 
 LEARNING.forEach(t => document.getElementById("learn").appendChild(el("li", "", t)));
+document.getElementById("yr").textContent = new Date().getFullYear();
 render();
 </script>
 </body>
