@@ -284,6 +284,19 @@
   .lb .x { top: 18px; right: 18px; } .lb .prev { left: 18px; top: 50%; } .lb .next { right: 18px; top: 50%; }
   .lb .count { position: absolute; bottom: 18px; color: #aeb3c6; font-size: 14px; }
 
+  /* ---- project filters ---- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--dim); border-radius: 999px; padding: 8px 16px; font: 500 14.5px/1 var(--body); cursor: pointer;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip:active { transform: scale(.96); }
+  .chip .n { opacity: .6; margin-left: 6px; }
+  .tile.is-hidden, .group-title.is-hidden, .bento.is-hidden { display: none; }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+  .tile.pop-in { animation: pop-in .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--pd, 0s); }
+  .copy-btn { cursor: pointer; background: transparent; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .reveal { opacity: 1; }
@@ -411,7 +424,7 @@ document.title = PROFILE.name + ' — ' + PROFILE.role;
 // status: "building" | "planned" | "early" | "done"
 const PROJECTS = [
   {
-    name: "Ultron AI", icon: "graph", size: "half", tone: "cobalt", status: "building",
+    name: "Ultron AI", icon: "graph", size: "half", cats: "ai", tone: "cobalt", status: "building",
     summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers what is in my notes, plans my day and talks back.",
     points: [
       "Builds its memory from my Obsidian notes and shows it as a live graph",
@@ -423,7 +436,7 @@ const PROJECTS = [
     tags: ["AI agents", "Obsidian", "Claude", "Voice"]
   },
   {
-    name: "Nandha Mart website and app", icon: "store", size: "half", tone: "ink", status: "early",
+    name: "Nandha Mart website and app", icon: "store", size: "half", cats: "web,apps", tone: "ink", status: "early",
     summary: "The first website I built, for my family's shop. I'm growing it into a full online store with a companion app, and aiming to finish both soon.",
     points: [
       "Next: login and sign-out, and more products in the catalogue",
@@ -433,7 +446,7 @@ const PROJECTS = [
     tags: ["Web", "App", "E-commerce", "JavaScript"]
   },
   {
-    name: "Personal website", icon: "notes", size: "half", tone: "sun", status: "done",
+    name: "Personal website", icon: "notes", size: "half", cats: "web", tone: "sun", status: "done",
     summary: "This website: a portfolio I designed and built to show my projects and background to employers.",
     points: [
       "Hand-coded in HTML, CSS and JavaScript, with no framework",
@@ -443,7 +456,7 @@ const PROJECTS = [
     tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"]
   },
   {
-    name: "TrashOn: smart bin hackathon project", icon: "chip", size: "half", status: "done",
+    name: "TrashOn: smart bin hackathon project", icon: "chip", size: "half", cats: "hardware,apps", status: "done",
     summary: "A hackathon project at SUTD (25 September 2026), built with a team of five. TrashOn retrofits existing bins with a low-cost sensing layer instead of replacing them.",
     points: [
       "An ESP32 reads ultrasonic (fill level), temperature and smoke sensors and sends data over Wi-Fi",
@@ -469,27 +482,27 @@ const PROJECTS = [
     tags: ["Hackathon", "ESP32", "Sensors", "IoT", "Teamwork"]
   },
   {
-    name: "Study tracking app", icon: "book", size: "half", status: "early",
+    name: "Study tracking app", icon: "book", size: "half", cats: "apps", status: "early",
     summary: "An app to follow my progress across topics as I study.",
     tags: ["App"]
   },
   {
-    name: "KAIRO AI", icon: "agent", size: "half", status: "early",
+    name: "KAIRO AI", icon: "agent", size: "half", cats: "ai", status: "early",
     summary: "An AI project where I contribute as part of a team.",
     tags: ["AI"]
   },
   {
-    name: "SHOP agent AI", icon: "agent", size: "half", status: "early",
+    name: "SHOP agent AI", icon: "agent", size: "half", cats: "ai", status: "early",
     summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
     tags: ["AI agents", "OpenRouter"]
   },
   {
-    name: "Money management app", icon: "coin", size: "half", status: "early",
+    name: "Money management app", icon: "coin", size: "half", cats: "apps", status: "early",
     summary: "An app for keeping track of my money, with the code on GitHub.",
     tags: ["App"]
   },
   {
-    name: "Habit tracker app", icon: "check", size: "half", status: "early",
+    name: "Habit tracker app", icon: "check", size: "half", cats: "apps", status: "early",
     summary: "An app for building and tracking daily routines.",
     tags: ["App"]
   }
@@ -533,6 +546,7 @@ function el(tag, cls, text) {
 
 function tile(p) {
   const t = el("article", ["tile", p.size, p.tone].filter(Boolean).join(" "));
+  t.dataset.cats = p.cats || "";
   const top = el("div", "top");
   top.appendChild(el("span", "status " + p.status, STATUS[p.status]));
   if (p.icon) top.appendChild(icon(p.icon));
@@ -577,7 +591,7 @@ const GROUPS = [
 GROUPS.forEach(g => {
   const items = PROJECTS.filter(p => g.match.includes(p.status));
   if (!items.length) return;
-  groups.appendChild(el("h3", "group-title", g.title + " (" + items.length + ")"));
+  const gt = el("h3", "group-title", g.title + " (" + items.length + ")"); gt.dataset.base = g.title; groups.appendChild(gt);
   const grid = el("div", "bento");
   items.forEach(p => grid.appendChild(tile(p)));
   groups.appendChild(grid);
@@ -671,6 +685,50 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1);
   });
+})();
+
+// ---- project filter and copy-email ----
+(function () {
+  const section = document.getElementById("projects");
+  const FILTERS = [["all", "All"], ["ai", "AI"], ["web", "Web"], ["apps", "Apps"], ["hardware", "Hardware"]];
+  const tiles = [...groups.querySelectorAll(".tile")].filter(t => t.dataset.cats !== undefined && !t.classList.contains("learn"));
+  const bar = el("div", "filters"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Filter projects");
+  const sub = section.querySelector(".sub"); sub.after(bar);
+  const count = k => k === "all" ? tiles.length : tiles.filter(t => t.dataset.cats.split(",").includes(k)).length;
+  function apply(k) {
+    let shown = 0;
+    tiles.forEach(t => {
+      const ok = k === "all" || t.dataset.cats.split(",").includes(k);
+      t.classList.toggle("is-hidden", !ok);
+      t.classList.remove("pop-in");
+      if (ok) { t.classList.add("reveal", "in"); void t.offsetWidth; t.style.setProperty("--pd", (shown++ * 0.05) + "s"); t.classList.add("pop-in"); }
+    });
+    groups.querySelectorAll(".group-title").forEach(h => {
+      const grid = h.nextElementSibling; if (!grid || !grid.classList.contains("bento")) return;
+      if (h.dataset.base === undefined) return;
+      const vis = grid.querySelectorAll(".tile:not(.is-hidden)").length;
+      h.classList.toggle("is-hidden", vis === 0); grid.classList.toggle("is-hidden", vis === 0);
+      h.textContent = h.dataset.base + " (" + vis + ")";
+    });
+    bar.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.k === k)));
+  }
+  FILTERS.forEach(([k, label]) => {
+    const c = el("button", "chip", label); c.type = "button"; c.dataset.k = k;
+    c.appendChild(el("span", "n", String(count(k)))); c.setAttribute("aria-pressed", String(k === "all"));
+    c.onclick = () => apply(k); bar.appendChild(c);
+  });
+
+  const email = (typeof PROFILE !== "undefined" && PROFILE.email) || "";
+  const mail = document.querySelector("#contact [data-href='email']");
+  if (email && mail) {
+    const b = el("button", "btn copy-btn", "Copy email"); b.type = "button";
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(email); b.textContent = "Copied"; }
+      catch (e) { b.textContent = email; }
+      setTimeout(() => { b.textContent = "Copy email"; }, 2200);
+    };
+    mail.after(b);
+  }
 })();
 </script>
 </body>
