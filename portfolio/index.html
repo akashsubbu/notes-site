@@ -33,6 +33,7 @@
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
   a { color: var(--link); text-underline-offset: 3px; }
@@ -239,7 +240,7 @@
 
   /* ---- polish pass ---- */
   .hero { isolation: isolate; }
-  .hero::before { content: ""; position: absolute; inset: -80px -40vw auto -40vw; height: 560px; z-index: -1; pointer-events: none;
+  .hero::before { content: ""; position: absolute; inset: -80px -24px auto -24px; height: 560px; z-index: -1; pointer-events: none;
     background: radial-gradient(60% 70% at 25% 30%, color-mix(in srgb, var(--cobalt) 20%, transparent), transparent 70%),
                 radial-gradient(40% 55% at 75% 20%, color-mix(in srgb, var(--sun) 12%, transparent), transparent 70%); }
   .hero .lede { color: color-mix(in srgb, var(--ink) 82%, var(--bg)); font-size: 19px; }
@@ -777,6 +778,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
   const lb = el("div", "lb"); lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Image viewer");
   const fig = el("figure"), big = el("img"), cap = el("figcaption");
+  big.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw="; big.alt = "";
   fig.append(big, cap);
   const mk = (cls, label, txt) => { const b = el("button", cls, txt); b.type = "button"; b.setAttribute("aria-label", label); return b; };
   const x = mk("x", "Close", "\u00d7"), prev = mk("prev", "Previous image", "\u2039"), next = mk("next", "Next image", "\u203a"), count = el("div", "count");
