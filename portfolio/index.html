@@ -387,21 +387,25 @@ const PROJECTS = [
     summary: "Smaller ideas I'm shaping next:",
     points: [
       "Study tracking app, to follow my progress across topics",
-      "Habit tracker app, for daily routines",
       "KAIRO AI, where I contribute to an AI project"
     ],
     tags: ["Apps", "AI"]
   },
   {
-    name: "SHOP agent AI", icon: "agent", size: "half", status: "planned",
+    name: "SHOP agent AI", icon: "agent", size: "sm", status: "early",
     summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
     tags: ["AI agents", "OpenRouter"]
   },
   {
-    name: "Money management app", icon: "coin", size: "half", status: "early",
+    name: "Money management app", icon: "coin", size: "sm", status: "early",
     summary: "An app for keeping track of my money, with the code on GitHub.",
     tags: ["App"],
     links: [{ label: "View the code", href: "https://github.com/akashsubbu/my-money" }]
+  },
+  {
+    name: "Habit tracker app", icon: "check", size: "sm", status: "early",
+    summary: "An app for building and tracking daily routines.",
+    tags: ["App"]
   }
 ];
 
@@ -413,6 +417,7 @@ const LEARNING = [
 // ----------------------------------------------------------------------------
 
 const ICONS = {
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>',
   chip: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg>',
   graph: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="12" cy="11" r="1.4"/><path d="M7.8 7.1 11 10.2M16.2 8 13 10.2M12 12.4V15.8M7 7.8 10.6 16.4M17 9 13.4 16.6"/></svg>',
   store: '<svg viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M4.5 12v8h15v-8M10 20v-5h4v5"/></svg>',
