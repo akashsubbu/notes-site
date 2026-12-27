@@ -554,10 +554,24 @@ const PROJECTS = [
     tags: ["Web", "App", "E-commerce", "JavaScript"]
   },
   {
-    name: "DTP 1", icon: "check", size: "half", cats: "apps", tone: "ink", status: "done",
-    summary: "A university project at SUTD. More details to come.",
-    points: [],
-    tags: ["University project"]
+    name: "Chilli crab spaghetti packaging (DTP 1)", icon: "graph", size: "half", cats: "design", tone: "ink", status: "done",
+    summary: "An interdisciplinary university project at SUTD, built with a team of five. We redesigned the takeaway packaging for a Michelin-star restaurant's chilli crab spaghetti.",
+    slidesLabel: "Project slides",
+    problem: "Takeaway noodles went soggy after 30 minutes because condensation dripped from the lid, and plain packaging lost the shared, hands-on meaning of chilli crab.",
+    points: [
+      "Designed a fold-out box with a removable sleeve, a foldable flap that acts as the lid, and four compartments for pasta, sauce, cutlery and napkins; chosen from five design concepts",
+      "Used calculus (Newton's method and a Python secant solver) to find the box dimensions that use the least material: 19.8 × 16.9 × 5.55 cm",
+      "Compared the original and optimised designs with a life-cycle assessment: material area fell from 2186 to 1551 cm², and carbon footprint and energy use each fell by about 29%",
+      "My contribution: I worked on every part of the project, including the cultural research, design concepts, calculus, sustainability analysis and the final presentation"
+    ],
+    slides: [
+      { src: "img/dtp1-concepts.jpg", alt: "Five packaging design concepts, with the fold-out sharing tray chosen" },
+      { src: "img/dtp1-final-design.jpg", alt: "The final packaging design with dimensions and calculus summary" },
+      { src: "img/dtp1-lca-results.jpg", alt: "Life-cycle assessment charts and results comparing the original and optimised packaging" },
+      { src: "img/dtp1-impact.jpg", alt: "Impact reduction summary: 28.8% lower carbon footprint and 28.7% lower energy use" },
+      { src: "img/dtp1-optimising.jpg", alt: "Optimising the packaging area with the secant method in Python" }
+    ],
+    tags: ["Python", "Calculus", "Life-cycle assessment", "Packaging design", "Teamwork", "University project"]
   },
   {
     name: "Personal website", icon: "notes", size: "half", cats: "web", tone: "sun", status: "done",
@@ -704,7 +718,7 @@ function tile(p) {
       t.appendChild(a);
     });
   }
-  [["shots", "App screens"], ["slides", "Pitch deck"]].forEach(([key, label]) => {
+  [["shots", "App screens"], ["slides", p.slidesLabel || "Pitch deck"]].forEach(([key, label]) => {
     const list = p[key];
     if (!list || !list.length) return;
     t.appendChild(el("p", "shots-label", label));
