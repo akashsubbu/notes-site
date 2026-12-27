@@ -218,6 +218,16 @@
   .tile.half { grid-column: span 6; } .tile.wide { grid-column: span 7; }
   @media (max-width: 900px) { .tile.half, .tile.wide { grid-column: span 6; } }
   @media (max-width: 640px) { .tile.half, .tile.wide { grid-column: span 12; } }
+  /* status colours */
+  .status { --c: #9aa0ac; padding: 6px 11px; border-radius: 999px; width: fit-content; color: var(--ink);
+    background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .status::before { background: var(--c); }
+  .status.building { --c: #f5a524; }
+  .status.done { --c: #22a06b; }
+  .status.early { --c: #5b8def; }
+  .status.planned { --c: #9aa0ac; }
+  .tile .status, .tile:not(.cobalt):not(.ink):not(.sun) .status { color: var(--ink); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .reveal { opacity: 1; }
@@ -448,7 +458,7 @@ function el(tag, cls, text) {
 function tile(p) {
   const t = el("article", ["tile", p.size, p.tone].filter(Boolean).join(" "));
   const top = el("div", "top");
-  top.appendChild(el("span", "status", STATUS[p.status]));
+  top.appendChild(el("span", "status " + p.status, STATUS[p.status]));
   if (p.icon) top.appendChild(icon(p.icon));
   t.appendChild(top);
   t.appendChild(el("h3", "", p.name));
