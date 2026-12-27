@@ -228,6 +228,9 @@
   .status.planned { --c: #9aa0ac; }
   .tile .status, .tile:not(.cobalt):not(.ink):not(.sun) .status { color: var(--ink); }
 
+  .group-title { font: 600 15px/1 var(--body); letter-spacing: .02em; color: var(--dim); margin: 44px 0 14px; }
+  .group-title:first-child { margin-top: 28px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .reveal { opacity: 1; }
@@ -296,7 +299,7 @@
     <section id="projects">
       <div class="rule"><h2>Projects</h2></div>
       <p class="sub">A summary of each project and its current status.</p>
-      <div id="grid" class="bento"></div>
+      <div id="groups"></div>
     </section>
 
     <section id="contact">
@@ -349,7 +352,7 @@ document.title = PROFILE.name + ' — ' + PROFILE.role;
 // status: "building" | "planned" | "early" | "done"
 const PROJECTS = [
   {
-    name: "Ultron AI", icon: "graph", size: "xl", tone: "cobalt", status: "building",
+    name: "Ultron AI", icon: "graph", size: "half", tone: "cobalt", status: "building",
     summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers what is in my notes, plans my day and talks back.",
     points: [
       "Builds its memory from my Obsidian notes and shows it as a live graph",
@@ -361,7 +364,7 @@ const PROJECTS = [
     tags: ["AI agents", "Obsidian", "Claude", "Voice"]
   },
   {
-    name: "Nandha Mart website and app", icon: "store", size: "md", tone: "ink", status: "building",
+    name: "Nandha Mart website and app", icon: "store", size: "half", tone: "ink", status: "building",
     summary: "The first website I built, for my family's shop. I'm growing it into a full online store with a companion app, and aiming to finish both soon.",
     points: [
       "Next: login and sign-out, and more products in the catalogue",
@@ -371,7 +374,7 @@ const PROJECTS = [
     tags: ["Web", "App", "E-commerce", "JavaScript"]
   },
   {
-    name: "Personal website", icon: "notes", size: "md", tone: "sun", status: "done",
+    name: "Personal website", icon: "notes", size: "half", tone: "sun", status: "done",
     summary: "This website: a portfolio I designed and built to show my projects and background to employers.",
     points: [
       "Hand-coded in HTML, CSS and JavaScript, with no framework",
@@ -382,7 +385,7 @@ const PROJECTS = [
     links: [{ label: "View the code", href: "https://github.com/akashsubbu/notes-site/tree/main/portfolio" }]
   },
   {
-    name: "TrashOn: smart bin hackathon project", icon: "chip", size: "md", status: "done",
+    name: "TrashOn: smart bin hackathon project", icon: "chip", size: "half", status: "done",
     summary: "A hackathon project at SUTD (25 September 2026), built with a team of five. TrashOn retrofits existing bins with a low-cost sensing layer instead of replacing them.",
     points: [
       "An ESP32 reads ultrasonic (fill level), temperature and smoke sensors and sends data over Wi-Fi",
@@ -393,7 +396,7 @@ const PROJECTS = [
     tags: ["Hackathon", "ESP32", "Sensors", "IoT", "Teamwork"]
   },
   {
-    name: "Also in the works", icon: "layers", size: "wide", status: "early",
+    name: "Also in the works", icon: "layers", size: "half", status: "early",
     summary: "Smaller ideas I'm shaping next:",
     points: [
       "Study tracking app, to follow my progress across topics",
@@ -402,18 +405,18 @@ const PROJECTS = [
     tags: ["Apps", "AI"]
   },
   {
-    name: "SHOP agent AI", icon: "agent", size: "sm", status: "early",
+    name: "SHOP agent AI", icon: "agent", size: "half", status: "early",
     summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
     tags: ["AI agents", "OpenRouter"]
   },
   {
-    name: "Money management app", icon: "coin", size: "sm", status: "early",
+    name: "Money management app", icon: "coin", size: "half", status: "early",
     summary: "An app for keeping track of my money, with the code on GitHub.",
     tags: ["App"],
     links: [{ label: "View the code", href: "https://github.com/akashsubbu/my-money" }]
   },
   {
-    name: "Habit tracker app", icon: "check", size: "sm", status: "early",
+    name: "Habit tracker app", icon: "check", size: "half", status: "early",
     summary: "An app for building and tracking daily routines.",
     tags: ["App"]
   }
@@ -446,7 +449,7 @@ function icon(name) {
 }
 
 const STATUS = { building: "In progress", planned: "Planned", early: "Early stage", done: "Completed" };
-const grid = document.getElementById("grid");
+const groups = document.getElementById("groups");
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -481,7 +484,20 @@ function tile(p) {
   return t;
 }
 
-PROJECTS.forEach(p => grid.appendChild(tile(p)));
+const GROUPS = [
+  { title: "Completed", match: ["done"] },
+  { title: "In progress", match: ["building"] },
+  { title: "Early stage", match: ["early", "planned"] }
+];
+GROUPS.forEach(g => {
+  const items = PROJECTS.filter(p => g.match.includes(p.status));
+  if (!items.length) return;
+  groups.appendChild(el("h3", "group-title", g.title + " (" + items.length + ")"));
+  const grid = el("div", "bento");
+  items.forEach(p => grid.appendChild(tile(p)));
+  groups.appendChild(grid);
+});
+const grid = el("div", "bento");
 
 const learn = el("article", "tile lg learn");
 const lt = el("div", "top");
@@ -492,9 +508,11 @@ const lu = el("ul");
 LEARNING.forEach(x => lu.appendChild(el("li", "", x)));
 learn.appendChild(lu);
 grid.appendChild(learn);
+groups.appendChild(el("h3", "group-title", "Learning"));
+groups.appendChild(grid);
 
 // reveal on scroll
-const revealEls = document.querySelectorAll(".rule, .sub, .about > *, .strengths > div, .tile, .contact");
+const revealEls = document.querySelectorAll(".rule, .sub, .group-title, .about > *, .strengths > div, .tile, .contact");
 revealEls.forEach((n, i) => {
   n.classList.add("reveal");
   if (n.classList.contains("tile")) n.style.setProperty("--d", (Array.prototype.indexOf.call(n.parentNode.children, n) % 3) * 0.09 + "s");
