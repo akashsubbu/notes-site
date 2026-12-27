@@ -237,6 +237,52 @@
   .group-title { font: 600 15px/1 var(--body); letter-spacing: .02em; color: var(--dim); margin: 44px 0 14px; }
   .group-title:first-child { margin-top: 28px; }
 
+  /* ---- polish pass ---- */
+  .hero { isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: -80px -40vw auto -40vw; height: 560px; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 70% at 25% 30%, color-mix(in srgb, var(--cobalt) 20%, transparent), transparent 70%),
+                radial-gradient(40% 55% at 75% 20%, color-mix(in srgb, var(--sun) 12%, transparent), transparent 70%); }
+  .hero .lede { color: color-mix(in srgb, var(--ink) 82%, var(--bg)); font-size: 19px; }
+  .glance { display: none; }
+  @media (min-width: 1180px) {
+    .glance { display: block; position: absolute; right: 0; top: 150px; width: 330px; padding: 22px 24px; border-radius: 16px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line);
+      box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--ink) 40%, transparent); backdrop-filter: blur(10px); }
+  }
+  .g-head { display: flex; align-items: center; gap: 9px; font: 600 14px/1 var(--body); margin-bottom: 14px; }
+  .g-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 25%, transparent); }
+  .glance dl { margin: 0; }
+  .glance dl div { padding: 11px 0; border-top: 1px solid var(--line); }
+  .glance dt { font: 500 12.5px/1 var(--body); color: var(--dim); margin-bottom: 5px; }
+  .glance dd { margin: 0; font: 500 15px/1.35 var(--body); }
+  .about .pull { color: var(--ink); }
+  .strengths > div { padding-top: 18px; }
+  .strengths h3 { font-size: 24px; }
+  .tile { box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent); }
+  .tile:hover { box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--ink) 55%, transparent); }
+  .tile h3 { font-size: 28px; }
+  .contact { background: linear-gradient(135deg, color-mix(in srgb, var(--cobalt) 14%, var(--surface)), var(--surface) 60%); }
+
+  /* ---- interactivity ---- */
+  #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+  .bar nav a.active { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--cobalt); }
+  .tile { position: relative; --mx: 50%; --my: 0%; }
+  .tile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+    background: radial-gradient(340px circle at var(--mx) var(--my), color-mix(in srgb, var(--cobalt) 13%, transparent), transparent 70%); }
+  .tile:hover::before { opacity: 1; }
+  .shots a { cursor: zoom-in; }
+  .lb { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, #05060a 86%, transparent);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+  .lb.open { opacity: 1; visibility: visible; }
+  .lb figure { margin: 0; max-width: min(92vw, 1100px); max-height: 88vh; display: grid; gap: 12px; justify-items: center; transform: scale(.97); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .lb.open figure { transform: none; }
+  .lb img { max-width: 100%; max-height: 78vh; border-radius: 12px; background: #fff; }
+  .lb figcaption { color: #d8dbe6; font-size: 15px; text-align: center; max-width: 60ch; }
+  .lb button { position: absolute; border: 1px solid #ffffff44; background: #ffffff14; color: #fff; width: 46px; height: 46px; border-radius: 50%; font: 500 22px/1 var(--body); cursor: pointer; transition: background .2s ease; }
+  .lb button:hover { background: #ffffff30; }
+  .lb .x { top: 18px; right: 18px; } .lb .prev { left: 18px; top: 50%; } .lb .next { right: 18px; top: 50%; }
+  .lb .count { position: absolute; bottom: 18px; color: #aeb3c6; font-size: 14px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .reveal { opacity: 1; }
@@ -248,6 +294,7 @@
 </head>
 <body>
 
+<div id="progress" aria-hidden="true"></div>
 <div class="wrap">
   <div class="bar-wrap" id="barwrap"><div class="bar">
     <a class="brand" href="#top">Akash Subramanian</a>
@@ -258,16 +305,19 @@
   </div></div>
 
   <header class="hero" id="top">
-    <svg class="hero-art" viewBox="0 0 520 420" aria-hidden="true" focusable="false">
-      <path d="M60 330 170 230 300 270 420 150 470 260 300 270M170 230 210 110 330 70 420 150M210 110 100 120 60 330M330 70 470 40M470 260 400 360 300 270M170 230 100 120" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".4"/>
-      <circle cx="60" cy="330" r="7"/><circle cx="170" cy="230" r="11" class="sun"/><circle cx="300" cy="270" r="8"/>
-      <circle cx="420" cy="150" r="12" class="sun"/><circle cx="470" cy="260" r="7"/><circle cx="210" cy="110" r="8"/>
-      <circle cx="330" cy="70" r="6"/><circle cx="100" cy="120" r="6"/><circle cx="400" cy="360" r="6"/><circle cx="470" cy="40" r="5"/>
-    </svg>
+<aside class="glance" aria-label="At a glance">
+      <div class="g-head"><span class="g-dot"></span>At a glance</div>
+      <dl>
+        <div><dt>Studying</dt><dd>Singapore University of Technology and Design</dd></div>
+        <div><dt>Based in</dt><dd>Singapore</dd></div>
+        <div><dt>Building</dt><dd>Ultron AI, a personal AI assistant</dd></div>
+        <div><dt>Latest</dt><dd>TrashOn, a smart bin hackathon project</dd></div>
+      </dl>
+    </aside>
     <div class="sticker"><span data-t="status">Open to work</span><small data-t="statusNote">Singapore. Open to on-site, hybrid or remote.</small></div>
     <h1 data-t="name">Akash Subramanian</h1>
     <p class="role" data-t="role">Aspiring software developer</p>
-    <p class="lede" data-t="lede">Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a notes platform and a personal AI assistant, with a focus on software that is clear and simple to use.</p>
+    <p class="lede" data-t="lede">Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a smart bin monitoring system and a personal AI assistant, with a focus on software that is clear and simple to use.</p>
     <div class="actions">
       <a class="btn solid" data-href="linkedin" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
       <a class="btn" href="#projects">See my projects</a>
@@ -296,7 +346,7 @@
     <section id="offer">
       <div class="rule"><h2>What I bring</h2></div>
       <div class="strengths">
-        <div><h3>Hands-on delivery</h3><p>I turn ideas into working software, from a retail website to a notes platform that integrates with Notion and GitHub.</p></div>
+        <div><h3>Hands-on delivery</h3><p>I turn ideas into working software, from a retail website to a smart bin monitoring system and a personal AI assistant.</p></div>
         <div><h3>User-focused design</h3><p>I design with the end user in mind, so what I build is clear and easy to navigate.</p></div>
         <div><h3>Continuous learning</h3><p>I study React, Python, Java and cybersecurity through structured courses, then apply each in a project.</p></div>
       </div>
@@ -332,7 +382,7 @@ const PROFILE = {
   role: "Aspiring software developer",
   status: "Open to work",
   statusNote: "Singapore. Open to on-site, hybrid or remote.",
-  lede: "Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a notes platform and a personal AI assistant, with a focus on software that is clear and simple to use.",
+  lede: "Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a smart bin monitoring system and a personal AI assistant, with a focus on software that is clear and simple to use.",
   linkedin: "https://www.linkedin.com/in/akash-subramanian-7a9b6b367/",
   github: "https://github.com/akashsubbu",
   email: "akashsubbu82@gmail.com",    // shows an "Email me" button; leave empty to hide it
@@ -579,6 +629,48 @@ btn.addEventListener("click", () => {
 });
 label();
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+// ---- interactivity: progress bar, active nav link, tile glow, screenshot viewer ----
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bar = document.getElementById("progress");
+  const setProgress = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ")";
+  };
+  setProgress(); addEventListener("scroll", setProgress, { passive: true }); addEventListener("resize", setProgress);
+
+  const links = [...document.querySelectorAll(".bar nav a[href^='#']")];
+  const spy = !("IntersectionObserver" in window) ? { observe() {} } : new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+
+  if (!reduce) document.addEventListener("pointermove", e => {
+    const t = e.target.closest && e.target.closest(".tile"); if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+
+  const lb = el("div", "lb"); lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Image viewer");
+  const fig = el("figure"), big = el("img"), cap = el("figcaption");
+  fig.append(big, cap);
+  const mk = (cls, label, txt) => { const b = el("button", cls, txt); b.type = "button"; b.setAttribute("aria-label", label); return b; };
+  const x = mk("x", "Close", "\u00d7"), prev = mk("prev", "Previous image", "\u2039"), next = mk("next", "Next image", "\u203a"), count = el("div", "count");
+  lb.append(fig, x, prev, next, count); document.body.appendChild(lb);
+  let set = [], idx = 0, opener = null;
+  const show = i => { idx = (i + set.length) % set.length; const a = set[idx]; big.src = a.href; big.alt = a.title; cap.textContent = a.title; count.textContent = (idx + 1) + " / " + set.length; };
+  const open = a => { opener = a; set = [...a.parentNode.children]; show(set.indexOf(a)); lb.classList.add("open"); x.focus(); document.body.style.overflow = "hidden"; };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; if (opener) opener.focus(); };
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".shots a"); if (a) { e.preventDefault(); open(a); } });
+  x.onclick = close; prev.onclick = () => show(idx - 1); next.onclick = () => show(idx + 1);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1);
+  });
+})();
 </script>
 </body>
 </html>
