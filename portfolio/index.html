@@ -165,6 +165,30 @@
   .tile:hover .icon svg { transform: scale(1.06); }
   .tile.learn .top { align-items: center; }
 
+
+  /* ---- minimal theme: neutral surfaces, one accent ---- */
+  [hidden] { display: none !important; }
+  :root { --bg: #fbfbfc; --surface: #ffffff; --ink: #0f1115; --dim: #5a5f6b; --line: #e5e6ea; --cobalt: #2b3bff; --link: #2b3bff; --sun: #22a06b; --on-sun: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0c0d10; --surface: #14161a; --ink: #eef0f4; --dim: #9aa0ac; --line: #24272d; --link: #8f9bff; } }
+  :root[data-theme="dark"] { --bg: #0c0d10; --surface: #14161a; --ink: #eef0f4; --dim: #9aa0ac; --line: #24272d; --link: #8f9bff; }
+  .rule { border-top: 1px solid var(--line); }
+  .hero h1 { font-weight: 700; letter-spacing: -.04em; }
+  .hero-art { opacity: .35; }
+  .sticker { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .sticker::before { background: var(--sun); }
+  .tile.cobalt, .tile.ink, .tile.sun { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .tile { border: 1px solid var(--line); background: var(--surface); }
+  .tile p, .tile.cobalt p, .tile.ink p, .tile.sun p { color: var(--dim); }
+  .tile:hover, .tile:not(.cobalt):not(.ink):not(.sun):hover { border-color: var(--ink); }
+  .tile.xl { border-top: 3px solid var(--cobalt); }
+  .contact { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .contact p { opacity: 1; color: var(--dim); }
+  .contact .btn { border-color: var(--line); color: var(--ink); }
+  .contact .btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .contact .btn.solid { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .contact .btn.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  :root[data-theme="dark"] .btn.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .reveal { opacity: 1; }
@@ -192,14 +216,15 @@
       <circle cx="420" cy="150" r="12" class="sun"/><circle cx="470" cy="260" r="7"/><circle cx="210" cy="110" r="8"/>
       <circle cx="330" cy="70" r="6"/><circle cx="100" cy="120" r="6"/><circle cx="400" cy="360" r="6"/><circle cx="470" cy="40" r="5"/>
     </svg>
-    <div class="sticker">Open to work<small>Singapore. On-site, hybrid or remote.</small></div>
-    <h1>Akash Subramanian</h1>
-    <p class="role">Aspiring software developer</p>
-    <p class="lede">I'm a student at the Singapore University of Technology and Design. I build web apps and AI tools: a website for my family's shop, a notes site, and a personal AI assistant. I like software that is simple to use.</p>
+    <div class="sticker"><span data-t="status">Open to work</span><small data-t="statusNote">Singapore. Open to on-site, hybrid or remote.</small></div>
+    <h1 data-t="name">Akash Subramanian</h1>
+    <p class="role" data-t="role">Aspiring software developer</p>
+    <p class="lede" data-t="lede">Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a notes platform and a personal AI assistant, with a focus on software that is clear and simple to use.</p>
     <div class="actions">
-      <a class="btn solid" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn solid" data-href="linkedin" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
       <a class="btn" href="#projects">See my projects</a>
-      <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" data-href="github" href="https://github.com/akashsubbu" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" data-href="resume" href="#" target="_blank" rel="noopener" hidden>Download CV</a>
     </div>
   </header>
 
@@ -208,14 +233,14 @@
       <div class="rule"><h2>About me</h2></div>
       <div class="about">
         <div>
-          <p class="pull">I started by building a website for my family's shop, and I haven't stopped building since.</p>
-          <p>That first project showed me how much a well-made digital tool can help real people. I enjoy web development, problem-solving and learning new frameworks by using them on real projects.</p>
-          <p>I have a solid foundation in Java, JavaScript, HTML and CSS, and my design background means I think about how something feels to use, not just whether it works.</p>
+          <p class="pull">I began by building a website for my family's shop, and I have kept building since.</p>
+          <p>That first project showed me how much a well-made digital tool can help the people who use it. I enjoy web development and problem-solving, and I learn new frameworks by applying them to real projects.</p>
+          <p>I have a solid foundation in Java, JavaScript, HTML and CSS. My design background means I consider how software feels to use, not only whether it works.</p>
         </div>
         <dl class="facts">
-          <div><dt>Languages</dt><dd>Java, JavaScript, HTML, CSS, Python</dd></div>
-          <div><dt>Frameworks and tools</dt><dd>React, Node.js, Git and GitHub</dd></div>
-          <div><dt>Education</dt><dd>Singapore University of Technology and Design (current student)<br>Tampines Meridian Junior College</dd></div>
+          <div><dt>Languages</dt><dd data-t="languages">Java, JavaScript, HTML, CSS, Python</dd></div>
+          <div><dt>Frameworks and tools</dt><dd data-t="tools">React, Node.js, Git and GitHub</dd></div>
+          <div><dt>Education</dt><dd data-list="education">Singapore University of Technology and Design (current student)<br>Tampines Meridian Junior College</dd></div>
         </dl>
       </div>
     </section>
@@ -223,34 +248,63 @@
     <section id="offer">
       <div class="rule"><h2>What I bring</h2></div>
       <div class="strengths">
-        <div><h3>I build real things</h3><p>I turn ideas into working software, from a shop website to a notes site that syncs with Notion and GitHub.</p></div>
-        <div><h3>I design for the user</h3><p>I think about the person using the screen, so what I build is clear and easy to use.</p></div>
-        <div><h3>I learn by doing</h3><p>I study React, Python, Java and cybersecurity through courses, then apply each one in a project.</p></div>
+        <div><h3>Hands-on delivery</h3><p>I turn ideas into working software, from a retail website to a notes platform that integrates with Notion and GitHub.</p></div>
+        <div><h3>User-focused design</h3><p>I design with the end user in mind, so what I build is clear and easy to navigate.</p></div>
+        <div><h3>Continuous learning</h3><p>I study React, Python, Java and cybersecurity through structured courses, then apply each in a project.</p></div>
       </div>
     </section>
 
     <section id="projects">
       <div class="rule"><h2>Projects</h2></div>
-      <p class="sub">What each project is, and where it stands today.</p>
+      <p class="sub">A summary of each project and its current status.</p>
       <div id="grid" class="bento"></div>
     </section>
 
     <section id="contact">
       <div class="contact">
-        <h2>Let's work together</h2>
-        <p>I'm looking for internships and entry-level roles in software and web development, where I can build real products and learn from a team. LinkedIn is the best way to reach me.</p>
+        <h2>Get in touch</h2>
+        <p data-t="contactNote">I am seeking internship and entry-level opportunities in software and web development, where I can contribute to real products and grow within a team. LinkedIn is the best way to reach me.</p>
         <div class="actions">
-          <a class="btn solid" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-          <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">See my code on GitHub</a>
+          <a class="btn solid" data-href="linkedin" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn" data-href="github" href="https://github.com/akashsubbu" target="_blank" rel="noopener">See my code on GitHub</a>
+          <a class="btn" data-href="email" href="#" hidden>Email me</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="yr"></span> Akash Subramanian, Singapore</footer>
+  <footer>© <span id="yr"></span> <span data-t="name">Akash Subramanian</span>, Singapore</footer>
 </div>
 
 <script>
+// ---- Edit your details here (everything on the page reads from this block) ----
+// Keep these in step with your LinkedIn profile. Leave "email" or "resume" empty to hide their buttons.
+const PROFILE = {
+  name: "Akash Subramanian",
+  role: "Aspiring software developer",
+  status: "Open to work",
+  statusNote: "Singapore. Open to on-site, hybrid or remote.",
+  lede: "Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a notes platform and a personal AI assistant, with a focus on software that is clear and simple to use.",
+  linkedin: "https://www.linkedin.com/in/akash-subramanian-7a9b6b367/",
+  github: "https://github.com/akashsubbu",
+  email: "",    // e.g. "you@example.com"  (shows an "Email me" button)
+  resume: "",   // e.g. "cv.pdf" after adding the file next to index.html (shows "Download CV")
+  languages: "Java, JavaScript, HTML, CSS, Python",
+  tools: "React, Node.js, Git and GitHub",
+  education: ["Singapore University of Technology and Design (current student)", "Tampines Meridian Junior College"],
+  contactNote: "I am seeking internship and entry-level opportunities in software and web development, where I can contribute to real products and grow within a team. LinkedIn is the best way to reach me."
+};
+document.querySelectorAll('[data-t]').forEach(n => { const v = PROFILE[n.dataset.t]; if (v) n.textContent = v; });
+document.querySelectorAll('[data-href]').forEach(a => {
+  const v = PROFILE[a.dataset.href]; if (!v) return;
+  a.href = a.dataset.href === 'email' ? 'mailto:' + v : v; a.hidden = false;
+});
+document.querySelectorAll('[data-list]').forEach(n => {
+  const items = PROFILE[n.dataset.list]; if (!items || !items.length) return;
+  n.textContent = ''; items.forEach((t, i) => { if (i) n.appendChild(document.createElement('br')); n.appendChild(document.createTextNode(t)); });
+});
+document.title = PROFILE.name + ' — ' + PROFILE.role;
+
 // ---- Edit your projects here ----------------------------------------------
 // size: "xl" | "md" | "sm"     tone: "cobalt" | "ink" | "sun" | "" (outlined)
 // status: "building" | "planned" | "early"
