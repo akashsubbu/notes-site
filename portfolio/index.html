@@ -8,287 +8,275 @@
 <meta property="og:title" content="Akash Subramanian — Aspiring Software Developer">
 <meta property="og:description" content="SUTD student building web apps and AI tools. Open to work in Singapore.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f7fa; --panel: #ffffff; --ink: #0d1a2b; --dim: #55627a; --line: #e1e6ee;
-    --accent: #0a7f9e; --accent-ink: #ffffff; --accent-soft: #e3f4f8; --chip: #edf1f6;
-    --s-build: #0a7f9e; --s-plan: #8a6d12; --s-early: #6b7280; --ok: #1a7f4b; --ok-soft: #e3f5ea;
-    --shadow: 0 1px 2px rgba(13,26,43,.05), 0 8px 24px rgba(13,26,43,.06);
+    --bg: #eef0f7; --surface: #ffffff; --ink: #12142b; --dim: #4d5273; --line: #cfd3e6;
+    --cobalt: #2b3bff; --on-cobalt: #ffffff; --sun: #ffc857; --on-sun: #12142b;
+    --tile-ink: #12142b; --on-tile-ink: #f1f2fb; --link: #2b3bff;
+    --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0a111e; --panel: #111b2e; --ink: #e8eef7; --dim: #98a6bb; --line: #1d2a43;
-      --accent: #3ec9e6; --accent-ink: #06202a; --accent-soft: #10303c; --chip: #172338;
-      --s-build: #3ec9e6; --s-plan: #e0b84a; --s-early: #98a6bb; --ok: #4fd18b; --ok-soft: #123324;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    :root:not([data-theme="light"]) {
+      --bg: #0d0f22; --surface: #161934; --ink: #eceefc; --dim: #a3a9cf; --line: #2a2e57;
+      --tile-ink: #1d2142; --on-tile-ink: #eceefc; --link: #9aa5ff;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #0d0f22; --surface: #161934; --ink: #eceefc; --dim: #a3a9cf; --line: #2a2e57;
+    --tile-ink: #1d2142; --on-tile-ink: #eceefc; --link: #9aa5ff;
+  }
+
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  code { font: 13px ui-monospace, Menlo, monospace; background: var(--chip); padding: 1px 6px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  :root[data-theme="dark"] a:focus-visible, :root[data-theme="dark"] button:focus-visible { outline-color: var(--sun); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -.03em; }
 
-  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
-  nav .menu { display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
-  nav .menu a { color: var(--dim); } nav .menu a:hover { color: var(--accent); text-decoration: none; }
-  @media (max-width: 560px) { nav .menu a:nth-child(n+3) { display: none; } }
+  /* top bar */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .bar .brand { font: 800 19px/1 var(--display); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .bar nav { display: flex; align-items: center; gap: 22px; font-weight: 500; font-size: 15px; }
+  .bar nav a { color: var(--dim); text-decoration: none; }
+  .bar nav a:hover { color: var(--ink); text-decoration: underline; }
+  .toggle { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px;
+    padding: 7px 14px; font: 600 14px/1 var(--body); cursor: pointer; }
+  .toggle:hover { border-color: var(--ink); }
+  @media (max-width: 640px) { .bar nav a { display: none; } }
 
-  header.hero { padding: 72px 0 52px; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-    background: var(--ok-soft); color: var(--ok); font-size: 13px; font-weight: 700; }
-  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  h1 { margin: 18px 0 8px; font-size: clamp(36px, 7vw, 60px); line-height: 1.05; letter-spacing: -.03em; }
-  .role { font-size: clamp(18px, 3vw, 24px); font-weight: 600; color: var(--accent); margin: 0 0 16px; }
-  .lede { max-width: 660px; color: var(--dim); font-size: 18px; margin: 0 0 26px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--panel); color: var(--ink); font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .btn:hover { text-decoration: none; border-color: var(--accent); }
-  .meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--dim); font-size: 14px; }
+  /* hero */
+  .hero { padding: 40px 0 72px; position: relative; }
+  .hero h1 { font-weight: 800; font-size: clamp(54px, 13vw, 168px); line-height: .88; letter-spacing: -.045em; max-width: 9em; }
+  .hero .role { font: 600 clamp(20px, 3vw, 30px)/1.25 var(--display); letter-spacing: -.02em; margin: 28px 0 10px; }
+  .hero .lede { max-width: 34em; color: var(--dim); font-size: 19px; margin: 0 0 30px; }
+  .sticker { position: absolute; right: 0; top: 18px; width: 150px; height: 150px; border-radius: 50%;
+    background: var(--sun); color: var(--on-sun); display: grid; place-content: center; text-align: center;
+    transform: rotate(-9deg); font: 800 21px/1.1 var(--display); letter-spacing: -.02em; padding: 14px; }
+  .sticker small { display: block; font: 500 13px/1.3 var(--body); letter-spacing: 0; margin-top: 6px; }
+  @media (max-width: 900px) {
+    .sticker { position: static; margin: 0 0 24px; transform: rotate(-4deg); width: auto; height: auto;
+      border-radius: 14px; display: inline-block; text-align: left; padding: 10px 16px; font-size: 17px; }
+    .sticker small { display: inline; margin: 0 0 0 8px; }
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 12px; font: 600 16px/1 var(--body); text-decoration: none;
+    border: 2px solid var(--ink); color: var(--ink); background: transparent; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.solid { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
+  .btn.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  :root[data-theme="dark"] .btn.solid:hover { background: var(--sun); border-color: var(--sun); color: var(--on-sun); }
 
-  section { padding: 44px 0 6px; scroll-margin-top: 56px; }
-  h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; }
-  .sub { color: var(--dim); margin: 0 0 22px; }
+  section { padding: 56px 0 8px; scroll-margin-top: 12px; }
+  .rule { border-top: 2px solid var(--ink); padding-top: 22px; }
+  h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1; font-weight: 800; }
 
-  .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; background: var(--chip); color: var(--dim);
-    font: 500 12.5px/1.6 ui-monospace, Menlo, monospace; }
+  /* about */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px 64px; margin-top: 28px; }
+  @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+  .pull { font: 600 clamp(24px, 3.4vw, 34px)/1.2 var(--display); letter-spacing: -.025em; margin: 0 0 22px; }
+  .about p { margin: 0 0 16px; color: var(--dim); max-width: 36em; }
+  .facts { margin: 0; display: grid; gap: 18px; align-content: start; }
+  .facts dt { font-weight: 600; margin: 0 0 4px; }
+  .facts dd { margin: 0; color: var(--dim); }
+  .facts div { border-top: 1.5px solid var(--line); padding-top: 12px; }
 
-  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
-  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
-  .about p { margin: 0 0 14px; color: var(--dim); font-size: 17px; }
-  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
-  .box h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .edu { margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; }
-  .edu li + li { margin-top: 8px; } .edu small { color: var(--dim); display: block; }
+  /* strengths */
+  .strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 28px; }
+  @media (max-width: 820px) { .strengths { grid-template-columns: 1fr; } }
+  .strengths div { border-top: 1.5px solid var(--line); padding: 14px 0 22px; }
+  .strengths h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 6px; }
+  .strengths p { margin: 0; color: var(--dim); }
 
-  .offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .offer .box h3 { text-transform: none; letter-spacing: 0; font-size: 17px; color: var(--ink); }
-  .offer .box p { margin: 0; color: var(--dim); font-size: 15px; }
+  /* project tiles */
+  .sub { color: var(--dim); margin: 12px 0 0; max-width: 36em; }
+  .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 28px; }
+  .tile { border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    border: 2px solid var(--line); background: transparent; }
+  .tile.xl { grid-column: span 7; grid-row: span 2; }
+  .tile.md { grid-column: span 5; }
+  .tile.sm { grid-column: span 4; }
+  .tile.lg { grid-column: span 12; }
+  @media (max-width: 900px) { .tile.xl { grid-column: span 12; grid-row: auto; } .tile.md, .tile.sm { grid-column: span 6; } }
+  @media (max-width: 640px) { .tile.md, .tile.sm, .tile.lg { grid-column: span 12; } .tile { padding: 22px; border-radius: 18px; } }
+  .tile.cobalt { background: var(--cobalt); color: var(--on-cobalt); border-color: var(--cobalt); }
+  .tile.ink { background: var(--tile-ink); color: var(--on-tile-ink); border-color: var(--tile-ink); }
+  .tile.sun { background: var(--sun); color: var(--on-sun); border-color: var(--sun); }
+  .tile h3 { font-size: 26px; font-weight: 800; line-height: 1.05; }
+  .tile.xl h3 { font-size: clamp(32px, 4.4vw, 50px); }
+  .tile.sm h3 { font-size: 22px; }
+  .tile p { margin: 0; font-size: 16px; }
+  .tile:not(.cobalt):not(.ink):not(.sun) p { color: var(--dim); }
+  .tile ul { margin: 4px 0 0; padding-left: 20px; font-size: 15.5px; }
+  .tile li + li { margin-top: 6px; }
+  .status { font: 600 14px/1 var(--body); display: flex; align-items: center; gap: 8px; }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .tile:not(.cobalt):not(.ink):not(.sun) .status { color: var(--dim); }
+  .tile .made { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+  .tile .made span { font-size: 13.5px; padding: 4px 11px; border-radius: 999px; border: 1.5px solid currentColor; opacity: .85; }
+  .tile a.code { font-weight: 600; color: inherit; }
+  .tile.learn ul { padding-left: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 28px; }
+  .tile.learn li { padding: 9px 0; border-top: 1.5px solid var(--line); margin: 0; }
 
-  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 22px; align-items: center; }
-  .controls input { flex: 1 1 220px; min-width: 0; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--panel); color: var(--ink); font: inherit; }
-  input:focus, .chip:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel);
-    color: var(--dim); font: 600 13px/1 inherit; cursor: pointer; }
-  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  /* contact */
+  .contact { margin: 72px 0 0; background: var(--cobalt); color: var(--on-cobalt); border-radius: 28px; padding: clamp(32px, 6vw, 72px); }
+  .contact h2 { font-size: clamp(38px, 7vw, 84px); line-height: .95; }
+  .contact p { max-width: 30em; margin: 16px 0 28px; font-size: 19px; opacity: .92; }
+  .contact .btn { border-color: var(--on-cobalt); color: var(--on-cobalt); }
+  .contact .btn:hover { background: var(--on-cobalt); color: var(--cobalt); }
+  .contact .btn.solid { background: var(--sun); border-color: var(--sun); color: var(--on-sun); }
+  .contact .btn.solid:hover { background: var(--on-cobalt); border-color: var(--on-cobalt); color: var(--cobalt); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-    display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
-  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .card.featured { grid-column: 1 / -1; border-left: 4px solid var(--accent); }
-  .card.featured h3 { font-size: 22px; }
-  .card.featured .body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 28px; }
-  @media (max-width: 760px) { .card.featured .body { grid-template-columns: 1fr; } }
-  .card h3 { margin: 0; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
-  .status { font: 700 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }
-  .status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: currentColor; }
-  .s-building { color: var(--s-build); } .s-planned { color: var(--s-plan); } .s-early { color: var(--s-early); }
-  .card p { margin: 0; color: var(--dim); font-size: 15.5px; }
-  .card ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 14.5px; }
-  .card li + li { margin-top: 3px; }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-  .card .cardlinks { display: flex; gap: 14px; font-size: 14px; font-weight: 600; }
-  .empty { padding: 28px; text-align: center; color: var(--dim); border: 1px dashed var(--line); border-radius: 12px; grid-column: 1 / -1; }
-
-  .learn { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; margin: 0; }
-  .learn li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-size: 14.5px; }
-
-  .contact { text-align: center; padding: 36px 20px; border-radius: 18px; background: var(--accent-soft); border: 1px solid var(--line); }
-  .contact h2 { margin-bottom: 8px; }
-  .contact p { margin: 0 auto 20px; max-width: 520px; color: var(--dim); }
-  .contact .links { justify-content: center; }
-
-  footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; text-align: center; }
-
-  @media print { nav, .controls, .contact .links, footer { display: none; } body { background: #fff; } .card, .box { box-shadow: none; } }
+  footer { padding: 28px 0 44px; color: var(--dim); font-size: 14.5px; }
+  @media print { .bar, .toggle, .contact .actions { display: none; } body { background: #fff; color: #000; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
+<div class="wrap">
+  <div class="bar">
     <a class="brand" href="#top">Akash Subramanian</a>
-    <div class="menu"><a href="#about">About</a><a href="#projects">Projects</a><a href="#learning">Learning</a><a href="#contact">Contact</a></div>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <button class="toggle" id="theme" type="button">Dark mode</button>
+    </nav>
   </div>
-</nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <span class="pill">Open to work · Singapore · on-site, hybrid or remote</span>
+  <header class="hero" id="top">
+    <div class="sticker">Open to work<small>Singapore. On-site, hybrid or remote.</small></div>
     <h1>Akash Subramanian</h1>
     <p class="role">Aspiring software developer</p>
-    <p class="lede">Student at the Singapore University of Technology and Design. I build web apps and AI tools, from a shop website for my family's business to a personal AI assistant, and I care about making software that is simple to use.</p>
-    <div class="links">
-      <a class="btn primary" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="btn" href="#projects">View projects</a>
+    <p class="lede">I'm a student at the Singapore University of Technology and Design. I build web apps and AI tools: a website for my family's shop, a notes site, and a personal AI assistant. I like software that is simple to use.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="#projects">See my projects</a>
       <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="wrap">
-  <section id="about">
-    <h2>About me</h2>
-    <p class="sub">A quick overview of who I am and how I work.</p>
-    <div class="about">
-      <div>
-        <p>My journey into technology began when I built a website for my family business. That first project showed me how much a well-made digital tool can help real people, and I have wanted to build intuitive, useful software ever since.</p>
-        <p>I enjoy web development, problem-solving and learning new frameworks by building things. I have a solid foundation in Java, JavaScript, HTML and CSS, and my design background helps me think about usability as well as function.</p>
-      </div>
-      <div class="box">
-        <h3>Skills</h3>
-        <div class="skills">
-          <span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span>
-          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Git &amp; GitHub</span>
+  <main>
+    <section id="about">
+      <div class="rule"><h2>About me</h2></div>
+      <div class="about">
+        <div>
+          <p class="pull">I started by building a website for my family's shop, and I haven't stopped building since.</p>
+          <p>That first project showed me how much a well-made digital tool can help real people. I enjoy web development, problem-solving and learning new frameworks by using them on real projects.</p>
+          <p>I have a solid foundation in Java, JavaScript, HTML and CSS, and my design background means I think about how something feels to use, not just whether it works.</p>
         </div>
-        <h3 style="margin-top:18px">Education</h3>
-        <ul class="edu">
-          <li>Singapore University of Technology and Design (SUTD)<small>Current student</small></li>
-          <li>Tampines Meridian Junior College</li>
-        </ul>
+        <dl class="facts">
+          <div><dt>Languages</dt><dd>Java, JavaScript, HTML, CSS, Python</dd></div>
+          <div><dt>Frameworks and tools</dt><dd>React, Node.js, Git and GitHub</dd></div>
+          <div><dt>Education</dt><dd>Singapore University of Technology and Design (current student)<br>Tampines Meridian Junior College</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="offer">
-    <h2>What I bring</h2>
-    <p class="sub">Strengths shown by the projects below.</p>
-    <div class="offer">
-      <div class="box"><h3>Builds things end to end</h3><p>I take an idea from planning to a working product, such as the shop site, the notes site and my AI assistant.</p></div>
-      <div class="box"><h3>Design-minded</h3><p>I think about the person using the screen, so what I build is clear and easy to use.</p></div>
-      <div class="box"><h3>Fast, self-directed learner</h3><p>I keep learning through courses and practice in React, Python, Java and cybersecurity, and apply it straight away.</p></div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="sub">What each project is about. Filter by status or search by keyword.</p>
-    <div class="controls">
-      <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects">
-      <div id="chips" role="group" aria-label="Filter by status"></div>
-    </div>
-    <div id="grid" class="grid" aria-live="polite"></div>
-  </section>
-
-  <section id="learning">
-    <h2>What I'm learning</h2>
-    <p class="sub">Courses and practice that feed into my projects.</p>
-    <ul class="learn" id="learn"></ul>
-  </section>
-
-  <section id="contact">
-    <div class="contact">
-      <h2>Let's talk</h2>
-      <p>I'm looking for opportunities to build real software and learn from a team. The best way to reach me is on LinkedIn.</p>
-      <div class="links">
-        <a class="btn primary" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-        <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">See my code on GitHub</a>
+    <section id="offer">
+      <div class="rule"><h2>What I bring</h2></div>
+      <div class="strengths">
+        <div><h3>I build real things</h3><p>I turn ideas into working software, from a shop website to a notes site that syncs with Notion and GitHub.</p></div>
+        <div><h3>I design for the user</h3><p>I think about the person using the screen, so what I build is clear and easy to use.</p></div>
+        <div><h3>I learn by doing</h3><p>I study React, Python, Java and cybersecurity through courses, then apply each one in a project.</p></div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <div class="wrap">© <span id="yr"></span> Akash Subramanian · Singapore</div>
-</footer>
+    <section id="projects">
+      <div class="rule"><h2>Projects</h2></div>
+      <p class="sub">What each project is, and where it stands today.</p>
+      <div id="grid" class="bento"></div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>Let's work together</h2>
+        <p>I'm looking for a chance to build real software and learn from a team. LinkedIn is the best way to reach me.</p>
+        <div class="actions">
+          <a class="btn solid" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn" href="https://github.com/akashsubbu" target="_blank" rel="noopener">See my code on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Akash Subramanian, Singapore</footer>
+</div>
 
 <script>
 // ---- Edit your projects here ----------------------------------------------
-// status: "building" | "planned" | "early"      featured: true shows a wide card
+// size: "xl" | "md" | "sm"     tone: "cobalt" | "ink" | "sun" | "" (outlined)
+// status: "building" | "planned" | "early"
 const PROJECTS = [
   {
-    name: "ATLAS (Ultron AI)",
-    status: "building", featured: true,
-    summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers things from my notes and helps me plan and review each day.",
+    name: "ATLAS (Ultron AI)", size: "xl", tone: "cobalt", status: "building",
+    summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers what is in my notes, plans my day and talks back.",
     points: [
-      "Memory built from my Obsidian notes, shown as a live graph",
-      "Morning brief, day planning and end-of-day review, plus quick note capture and recall",
-      "Spoken replies and push-to-talk voice input",
+      "Builds its memory from my Obsidian notes and shows it as a live graph",
+      "Gives a morning brief, helps plan the day and reviews it at night, with quick note capture and recall",
+      "Speaks its replies and listens when I hold a key to talk",
       "Learns from my thumbs-up and corrections with a nightly self-training run",
-      "Helper agents: Chronus turns timetables into calendar events and checks for clashes; Athena sorts and drafts email"
+      "Uses helper agents: Chronus turns timetables into calendar events and checks for clashes, and Athena sorts and drafts email"
     ],
-    tags: ["AI agents", "Obsidian", "Claude", "Voice", "Dashboard"]
+    tags: ["AI agents", "Obsidian", "Claude", "Voice"]
   },
   {
-    name: "Nandha Mart website",
-    status: "building", featured: true,
-    summary: "An online shop for my family's business, and the project that got me into web development.",
+    name: "Nandha Mart website", size: "md", tone: "ink", status: "building",
+    summary: "The first website I built, for my family's shop. I'm growing it into a full online store.",
     points: [
-      "Login and sign-out, and a growing product catalogue",
-      "Checkout and payment, with delivery option and timing",
-      "Putting the site online and testing delivery"
+      "Next: login and sign-out, and more products in the catalogue",
+      "Next: checkout and payment, with delivery options and timing",
+      "Then: take the site online and test delivery"
     ],
     tags: ["Web", "E-commerce", "JavaScript"]
   },
   {
-    name: "Notes site",
-    status: "building", featured: true,
-    summary: "A website to read my study notes from any device. It pulls notes from my Obsidian vault and Notion, and is hosted through GitHub.",
+    name: "Notes site", size: "md", tone: "sun", status: "building",
+    summary: "A website for reading my study notes on any device. It pulls from my Obsidian vault and Notion and is hosted through GitHub.",
     points: [
       "React front end with an Express back end",
-      "Notion for course and topic tracking, GitHub for the note files",
-      "Tracks mastery per topic and lets me add post-mortem entries"
+      "Notion tracks courses and topics, and GitHub stores the notes",
+      "Tracks how well I know each topic and lets me log post-mortems after mistakes"
     ],
     tags: ["React", "Node.js", "Notion API", "GitHub"],
-    links: [{ label: "View code", href: "https://github.com/akashsubbu/notes-site" }]
+    links: [{ label: "View the code", href: "https://github.com/akashsubbu/notes-site" }]
   },
   {
-    name: "SHOP agent AI",
-    status: "planned",
-    summary: "An AI agent for the shop, with a dashboard report. Early planning: using an OpenRouter API key with free tokens to run it.",
-    tags: ["AI agents", "OpenRouter", "Dashboard"]
+    name: "SHOP agent AI", size: "sm", status: "planned",
+    summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
+    tags: ["AI agents", "OpenRouter"]
   },
   {
-    name: "Money management app",
-    status: "early",
-    summary: "An app for keeping track of my money. The code is on GitHub.",
+    name: "Money management app", size: "sm", status: "early",
+    summary: "An app for keeping track of my money, with the code on GitHub.",
     tags: ["App"],
-    links: [{ label: "View code", href: "https://github.com/akashsubbu/my-money" }]
+    links: [{ label: "View the code", href: "https://github.com/akashsubbu/my-money" }]
   },
   {
-    name: "Study tracking app",
-    status: "early",
-    summary: "An app for tracking my study progress. Notes are still being written.",
-    tags: ["App", "Productivity"]
-  },
-  {
-    name: "Habit tracker app",
-    status: "early",
-    summary: "An app for tracking daily habits. Notes are still being written.",
-    tags: ["App", "Productivity"]
-  },
-  {
-    name: "KAIRO AI contributions",
-    status: "early",
-    summary: "My contributions to the KAIRO AI project. Details to be added.",
-    tags: ["AI"]
+    name: "Also in the works", size: "sm", status: "early",
+    summary: "Smaller ideas I'm shaping next:",
+    points: [
+      "Study tracking app, to follow my progress across topics",
+      "Habit tracker app, for daily routines",
+      "KAIRO AI, where I contribute to an AI project"
+    ],
+    tags: ["Apps", "AI"]
   }
 ];
 
 const LEARNING = [
-  "Java (relearning exercises)", "React JS (Udemy course)", "Web development",
+  "Java (relearning exercises)", "React JS (Udemy)", "Web development",
   "Python (Skillshare)", "Cybersecurity (TryHackMe)", "Ethical hacking",
-  "Backend server (Smart Brain project)"
+  "Backend servers (Smart Brain project)"
 ];
 // ----------------------------------------------------------------------------
 
 const STATUS = { building: "In progress", planned: "Planned", early: "Early stage" };
 const grid = document.getElementById("grid");
-const chips = document.getElementById("chips");
-const q = document.getElementById("q");
-let active = "all";
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -297,60 +285,53 @@ function el(tag, cls, text) {
   return n;
 }
 
-function card(p) {
-  const c = el("article", "card" + (p.featured ? " featured" : ""));
-  c.appendChild(el("span", "status s-" + p.status, STATUS[p.status]));
-  c.appendChild(el("h3", "", p.name));
-  const body = el("div", "body");
-  body.appendChild(el("p", "", p.summary));
+function tile(p) {
+  const t = el("article", ["tile", p.size, p.tone].filter(Boolean).join(" "));
+  t.appendChild(el("span", "status", STATUS[p.status]));
+  t.appendChild(el("h3", "", p.name));
+  t.appendChild(el("p", "", p.summary));
   if (p.points && p.points.length) {
     const ul = el("ul");
-    p.points.forEach(t => ul.appendChild(el("li", "", t)));
-    body.appendChild(ul);
+    p.points.forEach(x => ul.appendChild(el("li", "", x)));
+    t.appendChild(ul);
   }
-  c.appendChild(body);
   if (p.links && p.links.length) {
-    const l = el("div", "cardlinks");
     p.links.forEach(x => {
-      const a = el("a", "", x.label + " ↗");
+      const a = el("a", "code", x.label);
       a.href = x.href; a.target = "_blank"; a.rel = "noopener";
-      l.appendChild(a);
+      t.appendChild(a);
     });
-    c.appendChild(l);
   }
-  const tg = el("div", "tags");
-  (p.tags || []).forEach(t => tg.appendChild(el("span", "tag", t)));
-  c.appendChild(tg);
-  return c;
+  const made = el("div", "made");
+  (p.tags || []).forEach(x => made.appendChild(el("span", "", x)));
+  t.appendChild(made);
+  return t;
 }
 
-function render() {
-  const term = q.value.trim().toLowerCase();
-  const list = PROJECTS.filter(p =>
-    (active === "all" || p.status === active) &&
-    (!term || (p.name + " " + p.summary + " " + (p.tags || []).join(" ") + " " + (p.points || []).join(" ")).toLowerCase().includes(term))
-  );
-  grid.replaceChildren();
-  if (!list.length) grid.appendChild(el("div", "empty", "No projects match that search."));
-  list.forEach(p => grid.appendChild(card(p)));
-}
+PROJECTS.forEach(p => grid.appendChild(tile(p)));
 
-[["all", "All"], ["building", "In progress"], ["planned", "Planned"], ["early", "Early stage"]].forEach(([key, label]) => {
-  const b = el("button", "chip", label);
-  b.type = "button";
-  b.setAttribute("aria-pressed", key === "all");
-  b.addEventListener("click", () => {
-    active = key;
-    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
-    render();
-  });
-  chips.appendChild(b);
+const learn = el("article", "tile lg learn");
+learn.appendChild(el("h3", "", "What I'm learning"));
+const lu = el("ul");
+LEARNING.forEach(x => lu.appendChild(el("li", "", x)));
+learn.appendChild(lu);
+grid.appendChild(learn);
+
+// theme toggle: follows the device setting until you choose
+const root = document.documentElement;
+const btn = document.getElementById("theme");
+const mq = window.matchMedia("(prefers-color-scheme: dark)");
+function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches; }
+function label() { btn.textContent = isDark() ? "Light mode" : "Dark mode"; }
+try { const saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+btn.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  label();
 });
-q.addEventListener("input", render);
-
-LEARNING.forEach(t => document.getElementById("learn").appendChild(el("li", "", t)));
+label();
 document.getElementById("yr").textContent = new Date().getFullYear();
-render();
 </script>
 </body>
 </html>
