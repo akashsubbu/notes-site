@@ -132,7 +132,7 @@
 
 
   /* graphics and motion */
-  .hero > :not(.sticker):not(.hero-art) { position: relative; z-index: 1; }
+  .hero > :not(.sticker):not(.hero-art):not(.glance) { position: relative; z-index: 1; }
   .sticker { z-index: 2; }
   .hero > .hero-art { position: absolute; z-index: 0; right: -6px; bottom: 8px; width: min(36vw, 440px); color: var(--link); pointer-events: none; }
   .hero-art circle { fill: currentColor; animation: pulse 5s ease-in-out infinite; }
@@ -243,9 +243,9 @@
     background: radial-gradient(60% 70% at 25% 30%, color-mix(in srgb, var(--cobalt) 20%, transparent), transparent 70%),
                 radial-gradient(40% 55% at 75% 20%, color-mix(in srgb, var(--sun) 12%, transparent), transparent 70%); }
   .hero .lede { color: color-mix(in srgb, var(--ink) 82%, var(--bg)); font-size: 19px; }
-  .glance { display: none; }
+  .hero > .glance { display: none; }
   @media (min-width: 1180px) {
-    .glance { display: block; position: absolute; right: 0; top: 150px; width: 330px; padding: 22px 24px; border-radius: 16px;
+    .hero > .glance { display: block; position: absolute; z-index: 1; right: 0; top: 96px; width: 330px; padding: 22px 24px; border-radius: 16px;
       background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line);
       box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--ink) 40%, transparent); backdrop-filter: blur(10px); }
   }
@@ -267,6 +267,7 @@
   #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
   .bar nav a.active { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; text-decoration-color: var(--cobalt); }
   .tile { position: relative; --mx: 50%; --my: 0%; }
+  .bento { align-items: start; }
   .tile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease;
     background: radial-gradient(340px circle at var(--mx) var(--my), color-mix(in srgb, var(--cobalt) 13%, transparent), transparent 70%); }
   .tile:hover::before { opacity: 1; }
