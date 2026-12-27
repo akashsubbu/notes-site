@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root {
     --bg: #eef0f7; --surface: #ffffff; --ink: #12142b; --dim: #4d5273; --line: #cfd3e6;
@@ -133,6 +134,48 @@
   .contact .btn.solid { background: var(--sun); border-color: var(--sun); color: var(--on-sun); }
   .contact .btn.solid:hover { background: var(--on-cobalt); border-color: var(--on-cobalt); color: var(--cobalt); }
 
+
+  /* graphics and motion */
+  .hero > * { position: relative; z-index: 1; }
+  .hero > .hero-art { position: absolute; z-index: 0; right: -6px; bottom: 20px; width: min(46vw, 520px); color: var(--link); pointer-events: none; }
+  .hero-art circle { fill: currentColor; animation: pulse 5s ease-in-out infinite; }
+  .hero-art circle.sun { fill: var(--sun); }
+  .hero-art circle:nth-of-type(2n) { animation-delay: -1.6s; }
+  .hero-art circle:nth-of-type(3n) { animation-delay: -3.2s; }
+  @media (max-width: 900px) { .hero > .hero-art { display: none; } }
+  @keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: rotate(var(--rot)) scale(.55); } to { opacity: 1; transform: rotate(var(--rot)) scale(1); } }
+
+  .hero h1, .hero .role, .hero .lede, .hero .actions { animation: rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  .hero .role { animation-delay: .12s; } .hero .lede { animation-delay: .22s; } .hero .actions { animation-delay: .32s; }
+  .sticker { --rot: -9deg; transform: rotate(var(--rot)); animation: pop .8s cubic-bezier(.3,1.4,.5,1) .45s backwards; transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+  .sticker:hover { transform: rotate(calc(var(--rot) + 5deg)) scale(1.06); }
+  @media (max-width: 900px) { .sticker { --rot: -4deg; } }
+
+  html.js .reveal { opacity: 0; }
+  html.js .reveal.in { opacity: 1; animation: rise .85s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+
+  body, .tile, .btn, .toggle, .contact, .pill { transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+  .btn, .toggle { transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s cubic-bezier(.2,.7,.2,1); }
+  .btn:hover, .toggle:hover { transform: translateY(-2px); }
+  .bar nav a { transition: color .2s ease; }
+  .tile { transition: transform .45s cubic-bezier(.2,.7,.2,1), background-color .4s ease, color .4s ease, border-color .3s ease; }
+  .tile:hover { transform: translateY(-6px); }
+  .tile:not(.cobalt):not(.ink):not(.sun):hover { border-color: var(--ink); }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .icon { flex: none; display: inline-flex; }
+  .icon svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .9; transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
+  .tile.xl .icon svg { width: 64px; height: 64px; stroke-width: 1.4; }
+  .tile:hover .icon svg { transform: rotate(-8deg) scale(1.12); }
+  .tile.learn .top { align-items: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html.js .reveal { opacity: 1; }
+  }
+
   footer { padding: 28px 0 44px; color: var(--dim); font-size: 14.5px; }
   @media print { .bar, .toggle, .contact .actions { display: none; } body { background: #fff; color: #000; } }
 </style>
@@ -149,6 +192,12 @@
   </div>
 
   <header class="hero" id="top">
+    <svg class="hero-art" viewBox="0 0 520 420" aria-hidden="true" focusable="false">
+      <path d="M60 330 170 230 300 270 420 150 470 260 300 270M170 230 210 110 330 70 420 150M210 110 100 120 60 330M330 70 470 40M470 260 400 360 300 270M170 230 100 120" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".4"/>
+      <circle cx="60" cy="330" r="7"/><circle cx="170" cy="230" r="11" class="sun"/><circle cx="300" cy="270" r="8"/>
+      <circle cx="420" cy="150" r="12" class="sun"/><circle cx="470" cy="260" r="7"/><circle cx="210" cy="110" r="8"/>
+      <circle cx="330" cy="70" r="6"/><circle cx="100" cy="120" r="6"/><circle cx="400" cy="360" r="6"/><circle cx="470" cy="40" r="5"/>
+    </svg>
     <div class="sticker">Open to work<small>Singapore. On-site, hybrid or remote.</small></div>
     <h1>Akash Subramanian</h1>
     <p class="role">Aspiring software developer</p>
@@ -213,7 +262,7 @@
 // status: "building" | "planned" | "early"
 const PROJECTS = [
   {
-    name: "ATLAS (Ultron AI)", size: "xl", tone: "cobalt", status: "building",
+    name: "ATLAS (Ultron AI)", icon: "graph", size: "xl", tone: "cobalt", status: "building",
     summary: "A personal AI assistant that runs on my own Mac, with an optional Claude model behind it. It remembers what is in my notes, plans my day and talks back.",
     points: [
       "Builds its memory from my Obsidian notes and shows it as a live graph",
@@ -225,7 +274,7 @@ const PROJECTS = [
     tags: ["AI agents", "Obsidian", "Claude", "Voice"]
   },
   {
-    name: "Nandha Mart website", size: "md", tone: "ink", status: "building",
+    name: "Nandha Mart website", icon: "store", size: "md", tone: "ink", status: "building",
     summary: "The first website I built, for my family's shop. I'm growing it into a full online store.",
     points: [
       "Next: login and sign-out, and more products in the catalogue",
@@ -235,7 +284,7 @@ const PROJECTS = [
     tags: ["Web", "E-commerce", "JavaScript"]
   },
   {
-    name: "Notes site", size: "md", tone: "sun", status: "building",
+    name: "Notes site", icon: "notes", size: "md", tone: "sun", status: "building",
     summary: "A website for reading my study notes on any device. It pulls from my Obsidian vault and Notion and is hosted through GitHub.",
     points: [
       "React front end with an Express back end",
@@ -246,18 +295,18 @@ const PROJECTS = [
     links: [{ label: "View the code", href: "https://github.com/akashsubbu/notes-site" }]
   },
   {
-    name: "SHOP agent AI", size: "sm", status: "planned",
+    name: "SHOP agent AI", icon: "agent", size: "sm", status: "planned",
     summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
     tags: ["AI agents", "OpenRouter"]
   },
   {
-    name: "Money management app", size: "sm", status: "early",
+    name: "Money management app", icon: "coin", size: "sm", status: "early",
     summary: "An app for keeping track of my money, with the code on GitHub.",
     tags: ["App"],
     links: [{ label: "View the code", href: "https://github.com/akashsubbu/my-money" }]
   },
   {
-    name: "Also in the works", size: "sm", status: "early",
+    name: "Also in the works", icon: "layers", size: "sm", status: "early",
     summary: "Smaller ideas I'm shaping next:",
     points: [
       "Study tracking app, to follow my progress across topics",
@@ -275,6 +324,23 @@ const LEARNING = [
 ];
 // ----------------------------------------------------------------------------
 
+const ICONS = {
+  graph: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="12" cy="11" r="1.4"/><path d="M7.8 7.1 11 10.2M16.2 8 13 10.2M12 12.4V15.8M7 7.8 10.6 16.4M17 9 13.4 16.6"/></svg>',
+  store: '<svg viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M4.5 12v8h15v-8M10 20v-5h4v5"/></svg>',
+  notes: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>',
+  agent: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>',
+  coin: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.4c-.5-.9-1.5-1.4-2.6-1.4-1.5 0-2.6.8-2.6 2s1 1.7 2.6 2c1.6.3 2.6.8 2.6 2s-1.1 2-2.6 2c-1.1 0-2.1-.5-2.6-1.4M12 6v2M12 16v2"/></svg>',
+  layers: '<svg viewBox="0 0 24 24"><path d="M12 3 21 8l-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" transform="translate(0 -1.5)"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/></svg>'
+};
+function icon(name) {
+  const s = document.createElement("span");
+  s.className = "icon";
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = ICONS[name] || "";   // static strings defined above, no user input
+  return s;
+}
+
 const STATUS = { building: "In progress", planned: "Planned", early: "Early stage" };
 const grid = document.getElementById("grid");
 
@@ -287,7 +353,10 @@ function el(tag, cls, text) {
 
 function tile(p) {
   const t = el("article", ["tile", p.size, p.tone].filter(Boolean).join(" "));
-  t.appendChild(el("span", "status", STATUS[p.status]));
+  const top = el("div", "top");
+  top.appendChild(el("span", "status", STATUS[p.status]));
+  if (p.icon) top.appendChild(icon(p.icon));
+  t.appendChild(top);
   t.appendChild(el("h3", "", p.name));
   t.appendChild(el("p", "", p.summary));
   if (p.points && p.points.length) {
@@ -311,11 +380,30 @@ function tile(p) {
 PROJECTS.forEach(p => grid.appendChild(tile(p)));
 
 const learn = el("article", "tile lg learn");
-learn.appendChild(el("h3", "", "What I'm learning"));
+const lt = el("div", "top");
+lt.appendChild(el("h3", "", "What I'm learning"));
+lt.appendChild(icon("book"));
+learn.appendChild(lt);
 const lu = el("ul");
 LEARNING.forEach(x => lu.appendChild(el("li", "", x)));
 learn.appendChild(lu);
 grid.appendChild(learn);
+
+// reveal on scroll
+const revealEls = document.querySelectorAll(".rule, .sub, .about > *, .strengths > div, .tile, .contact");
+revealEls.forEach((n, i) => {
+  n.classList.add("reveal");
+  if (n.classList.contains("tile")) n.style.setProperty("--d", (Array.prototype.indexOf.call(n.parentNode.children, n) % 3) * 0.09 + "s");
+  if (n.parentNode.classList.contains("strengths")) n.style.setProperty("--d", (Array.prototype.indexOf.call(n.parentNode.children, n) * 0.09) + "s");
+});
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  revealEls.forEach(n => io.observe(n));
+} else {
+  revealEls.forEach(n => n.classList.add("in"));
+}
 
 // theme toggle: follows the device setting until you choose
 const root = document.documentElement;
