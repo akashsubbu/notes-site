@@ -232,6 +232,8 @@
   .shots a { flex: none; line-height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
   .shots a:hover { transform: translateY(-2px); border-color: var(--ink); }
   .shots img { height: 250px; width: auto; display: block; }
+  .shots.slides img { height: 140px; }
+  .tile p.shots-label { font: 600 13px/1 var(--body); color: var(--dim); margin: 14px 0 0; }
   .group-title { font: 600 15px/1 var(--body); letter-spacing: .02em; color: var(--dim); margin: 44px 0 14px; }
   .group-title:first-child { margin-top: 28px; }
 
@@ -353,6 +355,7 @@ document.title = PROFILE.name + ' — ' + PROFILE.role;
 
 // ---- Edit your projects here ----------------------------------------------
 // size: "xl" | "md" | "sm"     tone: "cobalt" | "ink" | "sun" | "" (outlined)
+// slides: same format as shots, for a second row (pitch deck pages)
 // shots: [{ src: "img/file.jpg", alt: "what the screenshot shows" }] adds screenshots to a card
 // status: "building" | "planned" | "early" | "done"
 const PROJECTS = [
@@ -404,6 +407,14 @@ const PROJECTS = [
       { src: "img/trashon-alerts.jpg", alt: "TrashOn alerts for smoke, temperature and bin capacity" },
       { src: "img/trashon-supervisor-summary.jpg", alt: "TrashOn supervisor summary with collection efficiency and bin status charts" },
       { src: "img/trashon-calibration.jpg", alt: "TrashOn device calibration screen for the ESP32 and sensor thresholds" }
+    ],
+    slides: [
+      { src: "img/trashon-slide-01-title.jpg", alt: "Pitch deck title slide: TrashOn, smart bin monitoring" },
+      { src: "img/trashon-slide-04-how-it-works.jpg", alt: "Pitch deck slide: how TrashOn works in four steps" },
+      { src: "img/trashon-slide-06-cleaner-interface.jpg", alt: "Pitch deck slide: the cleaner interface" },
+      { src: "img/trashon-slide-07-supervisor-interface.jpg", alt: "Pitch deck slide: the supervisor interface" },
+      { src: "img/trashon-slide-09-architecture.jpg", alt: "Pitch deck slide: system architecture from sensors to app" },
+      { src: "img/trashon-slide-10-affordable.jpg", alt: "Pitch deck slide: why TrashOn is affordable compared with commercial smart bins" }
     ],
     tags: ["Hackathon", "ESP32", "Sensors", "IoT", "Teamwork"]
   },
@@ -491,15 +502,18 @@ function tile(p) {
       t.appendChild(a);
     });
   }
-  if (p.shots && p.shots.length) {
-    const row = el("div", "shots");
-    p.shots.forEach(x => {
+  [["shots", "App screens"], ["slides", "Pitch deck"]].forEach(([key, label]) => {
+    const list = p[key];
+    if (!list || !list.length) return;
+    t.appendChild(el("p", "shots-label", label));
+    const row = el("div", "shots " + key);
+    list.forEach(x => {
       const a = el("a"); a.href = x.src; a.target = "_blank"; a.rel = "noopener"; a.title = x.alt;
       const im = el("img"); im.src = x.src; im.alt = x.alt; im.loading = "lazy";
       a.appendChild(im); row.appendChild(a);
     });
     t.appendChild(row);
-  }
+  });
   const made = el("div", "made");
   (p.tags || []).forEach(x => made.appendChild(el("span", "", x)));
   t.appendChild(made);
