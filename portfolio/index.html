@@ -198,7 +198,7 @@
     -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s ease; }
   .bar-wrap.scrolled { border-bottom-color: var(--line); }
   .bar .brand { font-weight: 600; font-size: 20px; letter-spacing: -.01em; }
-  .hero { padding: 72px 0 88px; }
+  .hero { padding: 72px 0 56px; }
   .hero h1 { font-weight: 500; font-size: clamp(44px, 7.2vw, 92px); line-height: 1.02; letter-spacing: -.025em; max-width: 12em; }
   .hero .role { font: 500 clamp(18px, 2.2vw, 24px)/1.3 var(--body); letter-spacing: 0; color: var(--cobalt); margin: 22px 0 14px; }
   :root[data-theme="dark"] .hero .role { color: var(--link); }
@@ -339,7 +339,7 @@
   <div class="bar-wrap" id="barwrap"><div class="bar">
     <a class="brand" href="#top">Akash Subramanian</a>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
       <button class="toggle" id="theme" type="button">Dark mode</button>
     </nav>
   </div></div>
@@ -349,15 +349,15 @@
       <div class="g-head"><span class="g-dot"></span>At a glance</div>
       <dl>
         <div><dt>Studying</dt><dd>Singapore University of Technology and Design</dd></div>
-        <div><dt>Based in</dt><dd>Singapore</dd></div>
-        <div><dt>Building</dt><dd>Ultron AI, a personal AI assistant</dd></div>
+        <div><dt>Languages</dt><dd data-t="languages">Java, JavaScript, HTML, CSS, Python</dd></div>
+        <div><dt>Tools</dt><dd data-t="tools">React, Node.js, Git and GitHub</dd></div>
         <div><dt>Latest</dt><dd>TrashOn, a smart bin hackathon project</dd></div>
       </dl>
     </aside>
     <div class="sticker"><span data-t="status">Open to work</span><small data-t="statusNote">Singapore. Open to on-site, hybrid or remote.</small></div>
     <h1 data-t="name">Akash Subramanian</h1>
     <p class="role" data-t="role">Aspiring software developer</p>
-    <p class="lede" data-t="lede">Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a smart bin monitoring system and a personal AI assistant, with a focus on software that is clear and simple to use.</p>
+    <p class="lede" data-t="lede">Student at the Singapore University of Technology and Design. I began by building a website for my family's shop and have kept building since: web apps, AI tools and ESP32 hardware projects, with a focus on software that is clear and simple to use.</p>
     <div class="actions">
       <a class="btn solid" data-href="linkedin" href="https://www.linkedin.com/in/akash-subramanian-7a9b6b367/" target="_blank" rel="noopener">Connect on LinkedIn</a>
       <a class="btn" href="#projects">See my projects</a>
@@ -367,22 +367,6 @@
   </header>
 
   <main>
-    <section id="about">
-      <div class="rule"><h2>About me</h2></div>
-      <div class="about">
-        <div>
-          <p class="pull">I began by building a website for my family's shop, and I have kept building since.</p>
-          <p>That first project showed me how much a well-made digital tool can help the people who use it. I enjoy web development and problem-solving, and I learn new frameworks by applying them to real projects.</p>
-          <p>I have a solid foundation in Java, JavaScript, HTML and CSS. My design background means I consider how software feels to use, not only whether it works.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Languages</dt><dd data-t="languages">Java, JavaScript, HTML, CSS, Python</dd></div>
-          <div><dt>Frameworks and tools</dt><dd data-t="tools">React, Node.js, Git and GitHub</dd></div>
-          <div><dt>Education</dt><dd data-list="education">Singapore University of Technology and Design (current student)<br>Tampines Meridian Junior College</dd></div>
-        </dl>
-      </div>
-    </section>
-
     <section id="experience">
       <div class="rule"><h2>Experience and education</h2></div>
       <div class="two-col">
@@ -436,7 +420,7 @@ const PROFILE = {
   role: "Aspiring software developer",
   status: "Open to work",
   statusNote: "Singapore. Open to on-site, hybrid or remote.",
-  lede: "Student at the Singapore University of Technology and Design. I build web applications and AI tools, including a website for my family's retail business, a smart bin monitoring system and a personal AI assistant, with a focus on software that is clear and simple to use.",
+  lede: "Student at the Singapore University of Technology and Design. I began by building a website for my family's shop and have kept building since: web apps, AI tools and ESP32 hardware projects, with a focus on software that is clear and simple to use.",
   linkedin: "https://www.linkedin.com/in/akash-subramanian-7a9b6b367/",
   github: "https://github.com/akashsubbu",
   email: "akashsubbu82@gmail.com",    // shows an "Email me" button; leave empty to hide it
