@@ -230,7 +230,7 @@
   <div class="bar-wrap" id="barwrap"><div class="bar">
     <a class="brand" href="#top">Akash Subramanian</a>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#uni">At SUTD</a><a href="#contact">Contact</a>
       <button class="toggle" id="theme" type="button">Dark mode</button>
     </nav>
   </div></div>
@@ -286,6 +286,11 @@
       <div id="grid" class="bento"></div>
     </section>
 
+    <section id="uni">
+      <div class="rule"><h2>At SUTD</h2></div>
+      <div class="strengths" id="uni-list"></div>
+    </section>
+
     <section id="contact">
       <div class="contact">
         <h2>Get in touch</h2>
@@ -330,6 +335,16 @@ document.querySelectorAll('[data-list]').forEach(n => {
   n.textContent = ''; items.forEach((t, i) => { if (i) n.appendChild(document.createElement('br')); n.appendChild(document.createTextNode(t)); });
 });
 document.title = PROFILE.name + ' — ' + PROFILE.role;
+
+// ---- Edit your university activities here (title + short description) ----
+const UNI = [
+  { title: "Hackathon", text: "Took part in a hackathon at SUTD and built a project using the ESP32 microcontroller." }
+];
+UNI.forEach(u => {
+  const d = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p");
+  h.textContent = u.title; p.textContent = u.text; d.append(h, p);
+  document.getElementById("uni-list").appendChild(d);
+});
 
 // ---- Edit your projects here ----------------------------------------------
 // size: "xl" | "md" | "sm"     tone: "cobalt" | "ink" | "sun" | "" (outlined)
