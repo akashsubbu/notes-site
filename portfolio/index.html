@@ -215,6 +215,9 @@
   .tile { border-radius: 14px; }
   .contact { border-radius: 18px; }
 
+  .tile.half { grid-column: span 6; } .tile.wide { grid-column: span 7; }
+  @media (max-width: 900px) { .tile.half, .tile.wide { grid-column: span 6; } }
+  @media (max-width: 640px) { .tile.half, .tile.wide { grid-column: span 12; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.js .reveal { opacity: 1; }
@@ -230,7 +233,7 @@
   <div class="bar-wrap" id="barwrap"><div class="bar">
     <a class="brand" href="#top">Akash Subramanian</a>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#uni">At SUTD</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       <button class="toggle" id="theme" type="button">Dark mode</button>
     </nav>
   </div></div>
@@ -286,11 +289,6 @@
       <div id="grid" class="bento"></div>
     </section>
 
-    <section id="uni">
-      <div class="rule"><h2>At SUTD</h2></div>
-      <div class="strengths" id="uni-list"></div>
-    </section>
-
     <section id="contact">
       <div class="contact">
         <h2>Get in touch</h2>
@@ -336,19 +334,9 @@ document.querySelectorAll('[data-list]').forEach(n => {
 });
 document.title = PROFILE.name + ' — ' + PROFILE.role;
 
-// ---- Edit your university activities here (title + short description) ----
-const UNI = [
-  { title: "Hackathon", text: "Took part in a hackathon at SUTD and built a project using the ESP32 microcontroller." }
-];
-UNI.forEach(u => {
-  const d = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p");
-  h.textContent = u.title; p.textContent = u.text; d.append(h, p);
-  document.getElementById("uni-list").appendChild(d);
-});
-
 // ---- Edit your projects here ----------------------------------------------
 // size: "xl" | "md" | "sm"     tone: "cobalt" | "ink" | "sun" | "" (outlined)
-// status: "building" | "planned" | "early"
+// status: "building" | "planned" | "early" | "done"
 const PROJECTS = [
   {
     name: "ATLAS (Ultron AI)", icon: "graph", size: "xl", tone: "cobalt", status: "building",
@@ -384,18 +372,12 @@ const PROJECTS = [
     links: [{ label: "View the code", href: "https://github.com/akashsubbu/notes-site" }]
   },
   {
-    name: "SHOP agent AI", icon: "agent", size: "sm", status: "planned",
-    summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
-    tags: ["AI agents", "OpenRouter"]
+    name: "SUTD hackathon: ESP32 project", icon: "chip", size: "md", status: "done",
+    summary: "Took part in a hackathon at university and built a project using the ESP32 microcontroller.",
+    tags: ["ESP32", "Hardware", "Hackathon"]
   },
   {
-    name: "Money management app", icon: "coin", size: "sm", status: "early",
-    summary: "An app for keeping track of my money, with the code on GitHub.",
-    tags: ["App"],
-    links: [{ label: "View the code", href: "https://github.com/akashsubbu/my-money" }]
-  },
-  {
-    name: "Also in the works", icon: "layers", size: "sm", status: "early",
+    name: "Also in the works", icon: "layers", size: "wide", status: "early",
     summary: "Smaller ideas I'm shaping next:",
     points: [
       "Study tracking app, to follow my progress across topics",
@@ -403,6 +385,17 @@ const PROJECTS = [
       "KAIRO AI, where I contribute to an AI project"
     ],
     tags: ["Apps", "AI"]
+  },
+  {
+    name: "SHOP agent AI", icon: "agent", size: "half", status: "planned",
+    summary: "An AI agent for the shop that reports on how it is doing in a dashboard. In planning, using an OpenRouter API key with free tokens.",
+    tags: ["AI agents", "OpenRouter"]
+  },
+  {
+    name: "Money management app", icon: "coin", size: "half", status: "early",
+    summary: "An app for keeping track of my money, with the code on GitHub.",
+    tags: ["App"],
+    links: [{ label: "View the code", href: "https://github.com/akashsubbu/my-money" }]
   }
 ];
 
@@ -414,6 +407,7 @@ const LEARNING = [
 // ----------------------------------------------------------------------------
 
 const ICONS = {
+  chip: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg>',
   graph: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="12" cy="11" r="1.4"/><path d="M7.8 7.1 11 10.2M16.2 8 13 10.2M12 12.4V15.8M7 7.8 10.6 16.4M17 9 13.4 16.6"/></svg>',
   store: '<svg viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M4.5 12v8h15v-8M10 20v-5h4v5"/></svg>',
   notes: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>',
@@ -430,7 +424,7 @@ function icon(name) {
   return s;
 }
 
-const STATUS = { building: "In progress", planned: "Planned", early: "Early stage" };
+const STATUS = { building: "In progress", planned: "Planned", early: "Early stage", done: "Completed" };
 const grid = document.getElementById("grid");
 
 function el(tag, cls, text) {
